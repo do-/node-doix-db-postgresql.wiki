@@ -25,3 +25,7 @@ const app = new Application ({
 | `db` | options forwarded to the [native](https://node-postgres.com/apis/pool#new-pool) constructor
 | `logger` | A [winston](https://github.com/winstonjs/winston) like Logger object. Unless mentioned, all output goes to containing [Job](https://github.com/do-/node-doix/wiki/Job)'s loggers.
 | `eventLoggerClass` | An [EventLogger](https://github.com/do-/node-doix/wiki/EventLogger) descendant class to create for each new client instance. By default, [DbEventLoggerPg](https://github.com/do-/node-doix-db-postgresql/wiki/DbEventLoggerPg) is used.
+
+# Methods
+## `acquire ()`
+This mandatory method is implemented by calling the native [connect ()](https://node-postgres.com/apis/pool#connect).
