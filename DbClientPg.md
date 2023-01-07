@@ -2,6 +2,12 @@
 
 Instances are created by [DbPoolPg](DbPoolPg) objects, part of [Application](https://github.com/do-/node-doix/wiki/Application). Application developers should never instantiate those objects directly. 
 
+# Properties
+| Name | Description
+| ---- | ---------- |
+| `uuid` | The unique ID of this client, mainly for logging purposes
+| `raw` | The [pg.Client](https://node-postgres.com/apis/client) instance used by this wrapper
+
 # Events
 | Name | Payload | Description
 | ---- | ---|---------- |
