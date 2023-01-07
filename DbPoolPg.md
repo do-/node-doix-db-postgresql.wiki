@@ -2,6 +2,8 @@
 
 It is a thin wrapper over the [native](https://node-postgres.com/apis/pool) driver's connection pool.
 
+It provides access to databases for business methods executed by [Job](https://github.com/do-/node-doix/wiki/Job)s by injecting there instances of  [DbClientPg](DbClientPg). Normally, the main application's database is represented by the pool named "db", so each `Job` have the `.db` property visible to business methods as `this.db`, instance of [DbClientPg](DbClientPg).
+
 # Constructor
 The class is designed to provide some [Application](https://github.com/do-/node-doix/wiki/Application)'s initialization parameters:
 
