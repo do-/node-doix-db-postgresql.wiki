@@ -20,7 +20,7 @@ Instances are created by [DbPoolPg](DbPoolPg) objects, part of [Application](htt
 This asynchronous method executes the given `sql` with the given `params` list. Basically it forwards the call to the native [`client.query`](https://node-postgres.com/apis/client#clientquery) returning the same result or throwing the same error.
 
 ## `selectArray (sql, params = [], options = {})`
-This asynchronous method executes the given `sql` with the given `params` list and returns the resulting record set as an Array.
+This asynchronous method executes the given `sql` with the given `params` list and returns the resulting record set as an [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array).
 ### Properties
 | Name | Type | Description
 | ---- | ---- | ---------- |
