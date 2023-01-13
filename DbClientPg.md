@@ -15,6 +15,10 @@ Instances are created by [DbPoolPg](DbPoolPg) objects, part of [Application](htt
 | `error` | the error caught | emitted when an error occurs while executing a query
 | `finish` | | emitted right after the query execution is terminated (one way or another)
 
+# Static functions
+## `DbClientPg.normalizeSQL (sql)`
+Returns the `sql` string with all `?`s replaced with `$1`, `$2` and so on.
+
 # Methods
 ## `do (sql, params = [])`
 This asynchronous method executes the given `sql` with the given `params` list. Basically it forwards the call to the native [`client.query`](https://node-postgres.com/apis/client#clientquery) returning the same result or throwing the same error.
