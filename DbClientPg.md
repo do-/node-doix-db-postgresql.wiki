@@ -21,7 +21,7 @@ This asynchronous method executes the given `sql` with the given `params` list. 
 
 ## `selectArray (sql, params = [], options = {})`
 This asynchronous method executes the given `sql` with the given `params` list and returns the resulting record set as an [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array).
-### Properties
+### Options
 | Name | Type | Description
 | ---- | ---- | ---------- |
 | `into` | `Array` | If set, retrieved records are pushed into this array, and it is returned upon a successful execution.
