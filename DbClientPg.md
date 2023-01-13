@@ -19,6 +19,10 @@ Instances are created by [DbPoolPg](DbPoolPg) objects, part of [Application](htt
 ## `DbClientPg.normalizeSQL (sql)`
 Returns the `sql` string with all `?`s replaced with `$1`, `$2` and so on.
 
+`?` occurring right after `::json ` are not replaced (to let use [JSONB operators](https://www.postgresql.org/docs/current/functions-json.html)).
+
+But `normalizeSQL ()` doesn't analyze SQL for comments nor string literals, so question marks inside such fragments will be replaced.
+
 # Methods
 ## `do (sql, params = [])`
 This asynchronous method executes the given `sql` with the given `params` list. Basically it forwards the call to the native [`client.query`](https://node-postgres.com/apis/client#clientquery) returning the same result or throwing the same error.
