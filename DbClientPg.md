@@ -17,11 +17,9 @@ Instances are created by [DbPoolPg](DbPoolPg) objects, part of [Application](htt
 
 # Static functions
 ## `DbClientPg.normalizeSQL (sql)`
-Returns the `sql` string with all `?`s replaced with `$1`, `$2` and so on.
+Returns the `sql` string with all comments stripped off and `?`s replaced with `$1`, `$2` and so on.
 
 `?` occurring right after `::jsonb ` are not replaced (to let use [JSONB operators](https://www.postgresql.org/docs/current/functions-json.html)).
-
-But `normalizeSQL ()` doesn't analyze SQL for comments nor string literals, so question marks inside such fragments will be replaced.
 
 # Methods
 ## `do (sql, params = [])`
