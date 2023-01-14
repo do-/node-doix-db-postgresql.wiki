@@ -36,3 +36,8 @@ This asynchronous method executes the given `sql` with the given `params` list a
 
 ## `getStream (sql, params = [], options = {})`
 This asynchronous method executes the given `sql` with the given `params` list and returns the resulting record set as a [Readable](https://nodejs.org/dist/latest/docs/api/stream.html#readable-streams) stream.
+
+### Options
+| Name | Type | Description
+| ---- | ---- | ---------- |
+| `rowMode` | `String` | If `'array'`, records are Arrays of column values, otherwise plain Objets (key-value pairs)
