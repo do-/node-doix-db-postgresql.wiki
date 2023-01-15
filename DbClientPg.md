@@ -46,7 +46,7 @@ All records but the first one are discarded. The cursor is closed immediately.
 | Name | Type | Description
 | ---- | ---- | ---------- |
 | `notFound` | any | This value is returned or thrown if no record were selected at all.
-| `rowMode` | `undefined`, `'array'` or `'scalar'` | If `'array'`, the result is the Array of column values, otherwise plain Object (of key-value pairs). If `'scalar'`, record objects will be replaced by values of the 1st (and, normally, unique) column selected.
+| `rowMode` | `String` | If `'array'`, the result is the Array of column values, otherwise plain Object (of key-value pairs)
 
 ## `getArray (sql, params = [], options = {})`
 This asynchronous method executes the given `sql` with the given `params` list and returns the limited portion of the resulting record set as an [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array).
@@ -55,7 +55,7 @@ This asynchronous method executes the given `sql` with the given `params` list a
 | ---- | ---- | ---------- |
 | `maxRows` | `Number` | The maximum rows to be fetched, 1000 by default. 
 | `isPartial` | `Boolean` | If `true`, the (sql, params) result may be effectively larger than `maxRows`: only portion of it will be fetched. By default (and for any `isPartial` value but `true`), large result set will cause an Error. This option is reserved for internal use.
-| `rowMode` | `String` | If `'array'`, the result is the Array of column values, otherwise plain Object (of key-value pairs)
+| `rowMode` | `undefined`, `'array'` or `'scalar'` | If `'array'`, the result is the Array of column values, otherwise plain Object (of key-value pairs). If `'scalar'`, record objects will be replaced by values of the 1st (and, normally, unique) column selected.
 
 ## `getStream (sql, params = [], options = {})`
 This asynchronous method executes the given `sql` with the given `params` list and returns the resulting record set as a [Readable](https://nodejs.org/dist/latest/docs/api/stream.html#readable-streams) stream.
