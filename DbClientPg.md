@@ -50,6 +50,9 @@ All records but the first one are discarded. The cursor is closed immediately.
 
 ## `getArray (sql, params = [], options = {})`
 This asynchronous method executes the given `sql` with the given `params` list and returns the limited portion of the resulting record set as an [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array).
+
+The returned value has an extra property `[Symbol.for ('columns')]`: the array of result column definitions in form of `{name, type}` objects.
+ 
 ### Options
 | Name | Type | Description
 | ---- | ---- | ---------- |
