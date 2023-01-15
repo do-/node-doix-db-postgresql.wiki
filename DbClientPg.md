@@ -53,7 +53,6 @@ This asynchronous method executes the given `sql` with the given `params` list a
 ### Options
 | Name | Type | Description
 | ---- | ---- | ---------- |
-| `into` | `Array` | If set, retrieved records are pushed into this array, and it is returned upon a successful execution.
 
 ## `getStream (sql, params = [], options = {})`
 This asynchronous method executes the given `sql` with the given `params` list and returns the resulting record set as a [Readable](https://nodejs.org/dist/latest/docs/api/stream.html#readable-streams) stream.
