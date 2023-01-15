@@ -25,6 +25,16 @@ Returns the `sql` string with all comments stripped off and `?`s replaced with `
 ## `do (sql, params = [])`
 This asynchronous method executes the given `sql` with the given `params` list. Basically it forwards the call to the native [`client.query`](https://node-postgres.com/apis/client#clientquery) returning the same result or throwing the same error.
 
+## `getObject (sql, params = [], options = {})`
+This asynchronous method executes the given `sql` with the given `params` list and returns the first record fetched as a plain Object or an Array of values.
+
+For a an empty selection, `options.ifNull` (`{}` by default) is returned or thrown (if it is an Error instance).
+### Options
+| Name | Type | Description
+| ---- | ---- | ---------- |
+| `ifNull` | any | This value is returned or thrown if no record were selected at all.
+| `rowMode` | `String` | If `'array'`, the result is the Array of column values, otherwise plain Object (of key-value pairs)
+
 ## `getArray (sql, params = [], options = {})`
 This asynchronous method executes the given `sql` with the given `params` list and returns the resulting record set as an [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array).
 ### Options
@@ -38,4 +48,4 @@ This asynchronous method executes the given `sql` with the given `params` list a
 ### Options
 | Name | Type | Description
 | ---- | ---- | ---------- |
-| `rowMode` | `String` | If `'array'`, records are Arrays of column values, otherwise plain Objets (key-value pairs)
+| `rowMode` | `String` | If `'array'`, records are Arrays of column values, otherwise plain Objects (of key-value pairs)
