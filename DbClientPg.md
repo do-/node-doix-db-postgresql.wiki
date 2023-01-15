@@ -25,15 +25,28 @@ Returns the `sql` string with all comments stripped off and `?`s replaced with `
 ## `do (sql, params = [])`
 This asynchronous method executes the given `sql` with the given `params` list. Basically it forwards the call to the native [`client.query`](https://node-postgres.com/apis/client#clientquery) returning the same result or throwing the same error.
 
-## `getObject (sql, params = [], options = {})`
-This asynchronous method executes the given `sql` with the given `params` list and returns the first record fetched as a plain Object or an Array of values.
+## `getScalar (sql, params = [], options = {})`
+This asynchronous method executes the given `sql` with the given `params` list and returns the value of the first data field of the first record fetched as a corresponding javaScript value (Number, String, etc.)
 
-For a an empty selection, `options.ifNull` (`{}` by default) is returned or thrown (if it is an Error instance).
+For a an empty selection, `options.notFound` (`undefined` by default) is returned or thrown (if it is an Error instance).
+
+All records but the first one are discarded. The cursor is closed immediately.
 ### Options
 | Name | Type | Description
 | ---- | ---- | ---------- |
-| `ifNull` | any | This value is returned or thrown if no record were selected at all.
+| `notFound` | any | This value is returned or thrown if no record were selected at all.
 | `rowMode` | `String` | If `'array'`, the result is the Array of column values, otherwise plain Object (of key-value pairs)
+
+## `getObject (sql, params = [], options = {})`
+This asynchronous method executes the given `sql` with the given `params` list and returns the first record fetched as a plain Object or an Array of values.
+
+For a an empty selection, `options.notFound` (`{}` by default) is returned or thrown (if it is an Error instance).
+
+All records but the first one are discarded. The cursor is closed immediately.
+### Options
+| Name | Type | Description
+| ---- | ---- | ---------- |
+| `notFound` | any | This value is returned or thrown if no record were selected at all.
 
 ## `getArray (sql, params = [], options = {})`
 This asynchronous method executes the given `sql` with the given `params` list and returns the resulting record set as an [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array).
