@@ -46,7 +46,7 @@ All records but the first one are discarded. The cursor is closed immediately.
 | Name | Type | Description
 | ---- | ---- | ---------- |
 | `notFound` | any | This value is returned or thrown if no record were selected at all.
-| `rowMode` | `String` | If `'array'`, the result is the Array of column values, otherwise plain Object (of key-value pairs)
+| `rowMode` | | Same as for `getArray`, but only have sense for internal use
 
 ## `getArray (sql, params = [], options = {})`
 This asynchronous method executes the given `sql` with the given `params` list and returns the limited portion of the resulting record set as an [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array).
@@ -63,4 +63,4 @@ This asynchronous method executes the given `sql` with the given `params` list a
 ### Options
 | Name | Type | Description
 | ---- | ---- | ---------- |
-| `rowMode` | `String` | If `'array'`, records are Arrays of column values, otherwise plain Objects (of key-value pairs)
+| `rowMode` | `undefined` or  `'array'` | If `'array'`, records are Arrays of column values, otherwise plain Objects (of key-value pairs). Unlike for `getArray`, `'scalar'` option is not supported.
