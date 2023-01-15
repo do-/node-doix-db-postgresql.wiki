@@ -53,6 +53,8 @@ This asynchronous method executes the given `sql` with the given `params` list a
 ### Options
 | Name | Type | Description
 | ---- | ---- | ---------- |
+| `maxRows` | `Number` | The maximum rows to be fetched, 1000 by default. Larger selection causes an Error. 
+| `rowMode` | `String` | If `'array'`, the result is the Array of column values, otherwise plain Object (of key-value pairs)
 
 ## `getStream (sql, params = [], options = {})`
 This asynchronous method executes the given `sql` with the given `params` list and returns the resulting record set as a [Readable](https://nodejs.org/dist/latest/docs/api/stream.html#readable-streams) stream.
