@@ -54,6 +54,8 @@ This asynchronous method executes the given `sql` with the given `params` list a
 | Name | Type | Description
 | ---- | ---- | ---------- |
 | `maxRows` | `Number` | The maximum rows to be fetched, 1000 by default. 
+| `limit` | `Number` | If set, the `LIMIT` clause is appended to `sql` (which must not have one) and `maxRows` is overwritten
+| `offset` | `Number` | If set, the `OFFSET` clause is appended to `sql` (which must not have one)
 | `isPartial` | `Boolean` | If `true`, the (sql, params) result may be effectively larger than `maxRows`: only portion of it will be fetched. By default (and for any `isPartial` value but `true`), large result set will cause an Error. This option is reserved for internal use.
 | `rowMode` | `undefined`, `'array'` or `'scalar'` | If `'array'`, the result is the Array of column values, otherwise plain Object (of key-value pairs). If `'scalar'`, record objects will be replaced by values of the 1st (and, normally, unique) column selected.
 
