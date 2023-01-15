@@ -49,11 +49,12 @@ All records but the first one are discarded. The cursor is closed immediately.
 | `rowMode` | `String` | If `'array'`, the result is the Array of column values, otherwise plain Object (of key-value pairs)
 
 ## `getArray (sql, params = [], options = {})`
-This asynchronous method executes the given `sql` with the given `params` list and returns the resulting record set as an [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array).
+This asynchronous method executes the given `sql` with the given `params` list and returns the limited portion of the resulting record set as an [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array).
 ### Options
 | Name | Type | Description
 | ---- | ---- | ---------- |
-| `maxRows` | `Number` | The maximum rows to be fetched, 1000 by default. Larger selection causes an Error. 
+| `maxRows` | `Number` | The maximum rows to be fetched, 1000 by default. 
+| `isPartial` | `Boolean` | If `true`, the (sql, params) result may be effectively larger than `maxRows`: only portion of it will be fetched. By default (and for any `isPartial` value but `true`), large result set will cause an Error. This option is reserved for internal use.
 | `rowMode` | `String` | If `'array'`, the result is the Array of column values, otherwise plain Object (of key-value pairs)
 
 ## `getStream (sql, params = [], options = {})`
