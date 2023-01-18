@@ -1,4 +1,4 @@
-`DbPoolPg` is a [`doix` ResourcePool](https://github.com/do-/node-doix/wiki/ResourcePool) of connections to a PostgreSQL database.
+`DbPoolPg` is a [`doix` DbPool](https://github.com/do-/node-doix-db/wiki/DbPool) of connections to a PostgreSQL database.
 
 It is a thin wrapper over the [native](https://node-postgres.com/apis/pool) driver's connection pool.
 
@@ -35,7 +35,10 @@ const app = new Application ({
 | `logger` | Copy of the `logger` constructor option
 | `eventLoggerClass` | Copy of the `eventLoggerClass` constructor option or [DbEventLogger](https://github.com/do-/node-doix-db/wiki/DbEventLogger) by default
 | `wrapper` | always [DbClientPg](DbClientPg)
+| `model` | a DbModel representing the database structure
+| `globals` | an object of properties to be injected in each resource as is. For function valued properties, this works like using mixins.
 
 # Methods
 ## `acquire ()`
-This mandatory method is implemented by calling the native [connect ()](https://node-postgres.com/apis/pool#connect).
+This mandatory method is implemented by calling the native [connect ()](https://node-postgres.com/apis/pool#connect).model	a [DbModel](https://github.com/do-/node-doix-db/wiki/DbModel) representing the database structure
+globals	an object of properties to be injected in each resource as is. For function valued properties, this works like using mixins.
