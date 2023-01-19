@@ -4,3 +4,4 @@
       * [getArray](getArray)
       * [getStream](getStream)
     * data manipulation methods
+      * [do](do)
