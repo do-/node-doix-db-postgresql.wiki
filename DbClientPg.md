@@ -51,5 +51,6 @@ All records but the first one are discarded. The cursor is closed immediately.
 
 | Name | Description
 | ---- | ---------- |
-| [getArray](getArray) | Select records as an [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)
-| [getStream](getStream) | Select records as a [Readable](https://nodejs.org/dist/latest/docs/api/stream.html#readable-streams) stream
+| [getObject](getObject) | Select a single record as an [Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)
+| [getArray](getArray) | Select a limited sequence of records as an [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)
+| [getStream](getStream) | Select an unlimited sequence of records as a [Readable](https://nodejs.org/dist/latest/docs/api/stream.html#readable-streams) stream
