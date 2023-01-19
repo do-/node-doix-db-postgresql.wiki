@@ -3,7 +3,7 @@ This [DbClientPg](DbClientPg)'s asynchronous method executes the given `sql` wit
 ```js
   const {db} = this
 
-  const is = db.getStream (
+  const is = await db.getStream (
     'SELECT * FROM in_data WHERE status = ?'
     , [100] 
 //  , {rowMode: 'array'}
