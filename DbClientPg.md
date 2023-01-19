@@ -49,29 +49,7 @@ All records but the first one are discarded. The cursor is closed immediately.
 | `notFound` | any | This value is returned or thrown if no record were selected at all.
 | `rowMode` | | Same as for `getArray`, but only have sense for internal use
 
-## `getArray (sql, params = [], options = {})`
-This asynchronous method executes the given `sql` with the given `params` list and returns the limited portion of the resulting record set as an [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array).
-
-The returned value has an extra property `[Symbol.for ('columns')]`: the array of result column definitions in form of `{name, type}` objects.
- 
-### Options
-| Name | Type | Description
-| ---- | ---- | ---------- |
-| `limit` | `Number` | If set, the `LIMIT` clause is appended to `sql` (which must not have one) 
-| `offset` | `Number` | If set, the `OFFSET` clause is appended to `sql` (which must not have one)
-| `maxRows` | `Number` | The maximum rows to be physically fetched, `limit` (if set) or 1000 by default. 
-| `rowMode` | `undefined`, `'array'` or `'scalar'` | If `'array'`, the result is the Array of column values, otherwise plain Object (of key-value pairs). If `'scalar'`, record objects will be replaced by values of the 1st (and, normally, unique) column selected.
-| `isPartial` | `Boolean` | If `true`, the (sql, params) result may be effectively larger than `maxRows`: only portion of it will be fetched. By default (and for any `isPartial` value but `true`), large result set will cause an Error. This option is reserved for internal use.
-
-## `getStream (sql, params = [], options = {})`
-This asynchronous method executes the given `sql` with the given `params` list and returns the resulting record set as a [Readable](https://nodejs.org/dist/latest/docs/api/stream.html#readable-streams) stream.
-
-### Options
-| Name | Type | Description
-| ---- | ---- | ---------- |
-| `rowMode` | `undefined` or  `'array'` | If `'array'`, records are Arrays of column values, otherwise plain Objects (of key-value pairs). Unlike for `getArray`, `'scalar'` option is not supported.
-
-
 | Name | Description
 | ---- | ---------- |
+| [getArray](getArray) | Select records as an [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)
 | [getStream](getStream) | Select records as a [Readable](https://nodejs.org/dist/latest/docs/api/stream.html#readable-streams) stream
