@@ -15,4 +15,4 @@ This asynchronous method executes the given `sql` with the given `params` list a
 ### Options
 | Name | Type | Description
 | ---- | ---- | ---------- |
-| `rowMode` | `undefined` or  `'array'` | If `'array'`, records are Arrays of column values, otherwise plain Objects (of key-value pairs). Unlike for `getArray`, `'scalar'` option is not supported.
+| `rowMode` | `undefined` or  `'array'` | If `'array'`, records are Arrays of column values, otherwise plain Objects (of key-value pairs). Unlike for [getArray](getArray), `'scalar'` option is not supported.
