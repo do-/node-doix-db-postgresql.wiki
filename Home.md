@@ -3,6 +3,7 @@
     * data fetching methods
       * [getArray](getArray)
         * [getObject](getObject)
+          * [getScalar](getScalar)
       * [getStream](getStream)
     * data manipulation methods
       * [do](do)
