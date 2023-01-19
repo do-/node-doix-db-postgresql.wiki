@@ -1,6 +1,6 @@
 * [DbPoolPg](DbPoolPg)
   * [DbClientPg](DbClientPg)
-    * Data Fetching
+    * data fetching methods
       * [getArray](getArray)
       * [getStream](getStream)
-    * Data Manipulation
+    * data manipulation methods
