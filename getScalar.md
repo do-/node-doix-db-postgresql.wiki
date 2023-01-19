@@ -3,7 +3,6 @@ This [DbClientPg](DbClientPg)'s asynchronous method executes the given `sql` wit
 For a an empty selection, `options.notFound` (`{}` by default) is returned or thrown (if it is an Error instance).
 
 ```js
-  const COLUMNS = Symbol.for ('columns')
   const {db} = this
 
   const cnt = await db.getScalar (
