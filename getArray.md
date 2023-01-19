@@ -6,7 +6,7 @@ The returned value has an extra property `[Symbol.for ('columns')]`: the array o
   const COLUMNS = Symbol.for ('columns')
   const {db} = this
 
-  const records = db.getStream (
+  const records = await db.getArray (
     'SELECT * FROM in_data WHERE status = ?'
     , [100] 
 //  , {
