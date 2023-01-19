@@ -1,0 +1,18 @@
+This asynchronous method executes the given `sql` with the given `params` list and returns the resulting record set as a [Readable](https://nodejs.org/dist/latest/docs/api/stream.html#readable-streams) stream.
+
+```js
+  const {db} = this
+
+  const is = db.getStream (
+    'SELECT * FROM in_data WHERE status = ?'
+    , [100] 
+//  , {rowMode: 'array'}
+  )
+
+  is.pipe (someWritable)
+```
+
+### Options
+| Name | Type | Description
+| ---- | ---- | ---------- |
+| `rowMode` | `undefined` or  `'array'` | If `'array'`, records are Arrays of column values, otherwise plain Objects (of key-value pairs). Unlike for `getArray`, `'scalar'` option is not supported.
