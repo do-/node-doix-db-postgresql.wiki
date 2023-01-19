@@ -23,24 +23,9 @@ Returns the `sql` string with all comments stripped off and `?`s replaced with `
 `?` occurring right after `::jsonb ` are not replaced (to let use [JSONB operators](https://www.postgresql.org/docs/current/functions-json.html)).
 
 # Methods
-## `do (sql, params = [])`
-This asynchronous method executes the given `sql` with the given `params` list. Basically it forwards the call to the native [`client.query`](https://node-postgres.com/apis/client#clientquery) returning the same result or throwing the same error.
-
-## `getScalar (sql, params = [], options = {})`
-This asynchronous method executes the given `sql` with the given `params` list and returns the value of the first (and, normally, the unique) data field of the first record fetched as a corresponding javaScript value (Number, String, Date etc.) For `json`, `jsonb` and some other data types the result may be plain Object or Array, but, unlike for `getObject` and `getArray` it still means an atomic field value, not a record nor a record set.
-
-For a an empty selection, `options.notFound` (`undefined` by default) is returned or thrown (if it is an Error instance).
-
-All records but the first one are discarded. The cursor is closed immediately.
-### Options
-| Name | Type | Description
-| ---- | ---- | ---------- |
-| `notFound` | any | This value is returned or thrown if no record were selected at all.
-
-## `getObject (sql, params = [], options = {})`
-
 | Name | Description
 | ---- | ---------- |
+| [do](do) | Execute an arbitrary statement
 | [getScalar](getScalar) | Select a single field value
 | [getObject](getObject) | Select a single record as an [Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)
 | [getArray](getArray) | Select a limited sequence of records as an [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)
