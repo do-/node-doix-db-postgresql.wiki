@@ -31,5 +31,12 @@ The returned value has an extra property `[Symbol.for ('columns')]`: the array o
 | `limit` | `Number` | If set, the `LIMIT` clause is appended to `sql` (which must not have one) 
 | `offset` | `Number` | If set, the `OFFSET` clause is appended to `sql` (which must not have one)
 | `maxRows` | `Number` | The maximum rows to be physically fetched, `limit` (if set) or 1000 by default. 
-| `rowMode` | `undefined`, `'array'` or `'scalar'` | If `'array'`, the result is the Array of column values, otherwise plain Object (of key-value pairs). If `'scalar'`, record objects will be replaced by values of the 1st (and, normally, unique) column selected.
+| `rowMode` | `undefined`, `'array'` or `'scalar'` | See below
 | `isPartial` | `Boolean` | If `true`, the (sql, params) result may be effectively larger than `maxRows`: only portion of it will be fetched. By default (and for any `isPartial` value but `true`), large result set will cause an Error. This option is reserved for internal use.
+
+## `rowMode`
+| Value | Description
+| ---- | ---------- |
+ `undefined`| Default mode: each record is represented by a plain [Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)
+ `'array'`  | 
+ `'scalar'` | 
