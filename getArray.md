@@ -2,6 +2,29 @@ This [DbClientPg](DbClientPg)'s asynchronous method executes the given `sql` wit
 
 The returned value has an extra property `[Symbol.for ('columns')]`: the array of result column definitions in form of `{name, type}` objects.
  
+```js
+  const COLUMNS = Symbol.for ('columns')
+  const {db} = this
+
+  const records = db.getStream (
+    'SELECT * FROM in_data WHERE status = ?'
+    , [100] 
+//  , {
+//    rowMode: 'array', // 'scalar'
+//    limit: 1000,
+//    offset: 0,
+//    maxRows: 1000,
+//    isPartial: true,
+//  }
+  )
+  
+  const columns = records [COLUMNS]
+
+  for (const record of records)
+     for (const {name, type} of columns)
+        console.log (`${name} = ${record [name]} (${type})`)
+```
+
 ### Options
 | Name | Type | Description
 | ---- | ---- | ---------- |
