@@ -35,7 +35,7 @@ const app = new Application ({
 | `logger` | Copy of the `logger` constructor option
 | `eventLoggerClass` | Copy of the `eventLoggerClass` constructor option or [DbEventLogger](https://github.com/do-/node-doix-db/wiki/DbEventLogger) by default
 | `wrapper` | always [DbClientPg](DbClientPg)
-| `model` | a DbModel representing the database structure
+| `model` | a [DbModel](https://github.com/do-/node-doix-db/wiki/DbModel) representing the database structure
 | `globals` | an object of properties to be injected in each resource as is. For function valued properties, this works like using mixins.
 
 # Methods
