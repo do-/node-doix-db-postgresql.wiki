@@ -25,7 +25,7 @@ The returned value has an extra property `[Symbol.for ('columns')]`: the array o
         console.log (`${name} = ${record [name]} (${type})`)
 ```
 
-### Options
+# Options
 | Name | Type | Description
 | ---- | ---- | ---------- |
 | `limit` | `Number` | If set, the `LIMIT` clause is appended to `sql` (which must not have one) 
