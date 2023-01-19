@@ -12,7 +12,7 @@ This [DbClientPg](DbClientPg)'s asynchronous method executes the given `sql` wit
   is.pipe (someWritable)
 ```
 
-### Options
+# Options
 | Name | Type | Description
 | ---- | ---- | ---------- |
 | `rowMode` | `undefined` or  `'array'` | If `'array'`, records are Arrays of column values, otherwise plain Objects (of key-value pairs). Unlike for [getArray](getArray), `'scalar'` option is not supported.
