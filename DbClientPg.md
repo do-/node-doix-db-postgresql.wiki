@@ -16,12 +16,6 @@ Instances are created by [DbPoolPg](DbPoolPg) objects, part of [Application](htt
 | `error` | the error caught | emitted when an error occurs while executing a query
 | `finish` | | emitted right after the query execution is terminated (one way or another)
 
-# Static functions
-## `DbClientPg.normalizeSQL (sql)`
-Returns the `sql` string with all comments stripped off and `?`s replaced with `$1`, `$2` and so on.
-
-`?` occurring right after `::jsonb ` are not replaced (to let use [JSONB operators](https://www.postgresql.org/docs/current/functions-json.html)).
-
 # Methods
 | Name | Description
 | ---- | ---------- |
