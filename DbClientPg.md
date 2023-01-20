@@ -8,6 +8,7 @@ Instances are created by [DbPoolPg](DbPoolPg) objects, part of [Application](htt
 | `uuid` | The unique ID of this client, mainly for logging purposes
 | `raw` | The [pg.Client](https://node-postgres.com/apis/client) instance used by this wrapper
 | `model` | a [DbModel](https://github.com/do-/node-doix-db/wiki/DbModel) representing the database structure
+| `lang` | An instance of [DbLangPg](DbLangPg) or its descendant used for generating/transforming query texts according to PostgreSQL dialect
 
 # Events
 | Name | Payload | Description
