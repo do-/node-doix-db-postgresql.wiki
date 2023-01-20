@@ -26,6 +26,7 @@ const app = new Application ({
 | ------------- | ------------- |
 | `db` | options forwarded to the [native](https://node-postgres.com/apis/pool#new-pool) constructor
 | `logger` | A [winston](https://github.com/winstonjs/winston) like Logger object. Unless mentioned, all output goes to containing [Job](https://github.com/do-/node-doix/wiki/Job)'s loggers.
+| `lang` | An instance of [DbLangPg](DbLangPg) or its descendant. A `new DbLangPg ()` is used by default
 | `eventLoggerClass` | An [EventLogger](https://github.com/do-/node-doix/wiki/EventLogger) descendant class to create for each new client instance. By default, [DbEventLogger](https://github.com/do-/node-doix-db/wiki/DbEventLogger) is used.
 
 # Properties
@@ -33,6 +34,7 @@ const app = new Application ({
 | ---- | ---------- |
 | `pool` | The [pg.Pool](https://node-postgres.com/apis/pool) instance used by this wrapper
 | `logger` | Copy of the `logger` constructor option
+| `lang` | Copy of the `lang` constructor option
 | `eventLoggerClass` | Copy of the `eventLoggerClass` constructor option or [DbEventLogger](https://github.com/do-/node-doix-db/wiki/DbEventLogger) by default
 | `wrapper` | always [DbClientPg](DbClientPg)
 | `model` | a [DbModel](https://github.com/do-/node-doix-db/wiki/DbModel) representing the database structure
