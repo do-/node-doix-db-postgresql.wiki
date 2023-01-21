@@ -1,4 +1,4 @@
-`DbLangPg` is a class containing a collection of methods for generating/transforming SQL/DML/ DDL statements to be executed by a PostgreSQL server.
+`DbLangPg` is a class containing a collection of methods for generating/transforming SQL statements to be executed by a PostgreSQL server.
 
 Methods of this class have no access to any database on their own, they deal with command texts only.
 
