@@ -9,3 +9,6 @@ An instance of `DbLangPg` or its descendant is available as `.lang` property of 
 Returns the `sql` string with all comments stripped off and `?`s replaced with `$1`, `$2` and so on.
 
 `?` occurring right after `::jsonb ` are not replaced (to let use [JSONB operators](https://www.postgresql.org/docs/current/functions-json.html)).
+
+## `genDropViews (map)`
+For a given `model.map`, this generator yields one `['DROP VIEW IF EXISTS ... CASCADE']` array with all the views quoted names, or nothing.
