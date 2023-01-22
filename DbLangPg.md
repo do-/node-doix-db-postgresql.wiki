@@ -10,5 +10,11 @@ Returns the `sql` string with all comments stripped off and `?`s replaced with `
 
 `?` occurring right after `::jsonb ` are not replaced (to let use [JSONB operators](https://www.postgresql.org/docs/current/functions-json.html)).
 
-## `genDropViews (map)`
-For a given `model.map`, this generator yields one `['DROP VIEW IF EXISTS ... CASCADE']` array with all the views quoted names, or nothing.
+## `genDropViews (model)`
+For a given `model`, this generator yields one `['DROP VIEW IF EXISTS ... CASCADE']` array with all the views quoted names, or nothing.
+
+## `genCreateViews (model)`
+For a given `model`, this generator yields one `['CREATE VIEW ...']` array per view.
+
+## `genDDL (model)`
+For a given `model`, this generator yields a sequence of `[sql, params]` arrays to render the underlying database structure up to date with the `model` by executing with [`db.do`](do). As of this writing, only views are recreated.
