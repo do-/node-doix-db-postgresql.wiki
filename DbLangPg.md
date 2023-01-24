@@ -4,6 +4,9 @@ Methods of this class have no access to any database on their own, they deal wit
 
 An instance of `DbLangPg` or its descendant is available as `.lang` property of each [DbPoolPg](DbPoolPg) and [DbClientPg](DbClientPg) object.
 
+# Constants
+`DbLangPg.MAP_TYPE_ID_2_NAME` and `DbLangPg.MAP_TYPE_NAME_2_ID` are PostgreSQL type Maps loaded from [pg-types](https://github.com/brianc/node-pg-types/blob/master/lib/builtins.js).
+
 # Methods
 ## `normalizeSQL (sql)`
 Returns the `sql` string with all comments stripped off and `?`s replaced with `$1`, `$2` and so on.
