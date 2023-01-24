@@ -13,6 +13,9 @@ Returns the `sql` string with all comments stripped off and `?`s replaced with `
 ## `genDropViews (model)`
 For a given `model`, this generator yields one `['DROP VIEW IF EXISTS ... CASCADE']` array with all the views quoted names, or nothing.
 
+## `genCreateMockViews (model)`
+For a given `model`, this generator yields one [`[genCreateMockView ()]`](https://github.com/do-/node-doix-db/wiki/DbLang#gencreatemockview) result per view.
+
 ## `genCreateViews (model)`
 For a given `model`, this generator yields one `['CREATE VIEW ...']` array per view.
 
