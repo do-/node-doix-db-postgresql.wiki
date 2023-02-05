@@ -8,6 +8,13 @@ An instance of `DbLangPg` or its descendant is available as `.lang` property of 
 `DbLangPg.MAP_TYPE_ID_2_NAME` and `DbLangPg.MAP_TYPE_NAME_2_ID` are PostgreSQL type Maps loaded from [pg-types](https://github.com/brianc/node-pg-types/blob/master/lib/builtins.js).
 
 # Methods
+
+## `addLimitOffset ([...params, sql], limit, offset = 0)
+For given `[...params, sql]` array, `limit` and `offset` values:
+* pops `sql`, 
+* pushes `limit` and `offset` into `params` 
+* and repushes there appends `sql` with `LIMIT ? OFFSET ?` appended.
+
 ## `normalizeSQL (sql)`
 Returns the `sql` string with all comments stripped off and `?`s replaced with `$1`, `$2` and so on.
 
