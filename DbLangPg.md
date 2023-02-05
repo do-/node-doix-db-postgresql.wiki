@@ -8,6 +8,8 @@ An instance of `DbLangPg` or its descendant is available as `.lang` property of 
 `DbLangPg.MAP_TYPE_ID_2_NAME` and `DbLangPg.MAP_TYPE_NAME_2_ID` are PostgreSQL type Maps loaded from [pg-types](https://github.com/brianc/node-pg-types/blob/master/lib/builtins.js).
 
 # Methods
+## toParamsSql (query)
+An overloaded version of [DbQuery.toParamsSql](https://github.com/do-/node-doix-db/wiki/DbQuery#toparamssql-) that honors `query.options.limit` and `query.options.offset`.
 
 ## `addLimitOffset ([...params, sql], limit, offset = 0)`
 For given `[...params, sql]` array, `limit` and `offset` values:
