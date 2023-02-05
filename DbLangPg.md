@@ -9,7 +9,7 @@ An instance of `DbLangPg` or its descendant is available as `.lang` property of 
 
 # Methods
 
-## `addLimitOffset ([...params, sql], limit, offset = 0)
+## `addLimitOffset ([...params, sql], limit, offset = 0)`
 For given `[...params, sql]` array, `limit` and `offset` values:
 * pops `sql`, 
 * pushes `limit` and `offset` into `params` 
