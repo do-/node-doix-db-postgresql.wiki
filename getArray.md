@@ -11,8 +11,6 @@ The returned value has an extra property `[Symbol.for ('columns')]`: the array o
     , [100] 
 //  , {
 //    rowMode: 'array', // 'scalar'
-//    limit: 1000,
-//    offset: 0,
 //    maxRows: 1000,
 //    isPartial: true,
 //  }
@@ -28,9 +26,7 @@ The returned value has an extra property `[Symbol.for ('columns')]`: the array o
 # Options
 | Name | Type | Description
 | ---- | ---- | ---------- |
-| `limit` | `Number` | If set, the `LIMIT` clause is appended to `sql` (which must not have one) 
-| `offset` | `Number` | If set, the `OFFSET` clause is appended to `sql` (which must not have one)
-| `maxRows` | `Number` | The maximum rows to be physically fetched, `limit` (if set) or 1000 by default. 
+| `maxRows` | `Number` | The maximum rows to be physically fetched, 1000 by default. 
 | `rowMode` | `undefined`, `'array'` or `'scalar'` | See [below](#rowMode)
 | `isPartial` | `Boolean` | If `true`, the (sql, params) result may be effectively larger than `maxRows`: only portion of it will be fetched. By default (and for any `isPartial` value but `true`), large result set will cause an Error. This option is reserved for internal use.
 
