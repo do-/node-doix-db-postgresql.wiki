@@ -1,4 +1,4 @@
-This [DbClientPg](DbClientPg)'s asynchronous method executes the given `sql` with the given `params` list and returns the limited portion of the resulting record set as an [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array).
+This [DbClientPg](DbClientPg)'s asynchronous method executes the given `sql` with the given `params` list (or the given [DbQuery](https://github.com/do-/node-doix-db/wiki/DbQuery)) and returns the limited portion of the resulting record set as an [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array).
 
 The returned value has an extra property `[Symbol.for ('columns')]`: the array of result column definitions in form of `{name, type}` objects.
  
@@ -15,6 +15,20 @@ The returned value has an extra property `[Symbol.for ('columns')]`: the array o
 //    isPartial: true,
 //  }
   )
+
+/* or:
+  const records = await db.getArray (
+    db.model.createQuery (['in_data', 
+      {filters: ['status', '=', 100]}
+    ])
+//  , null // ignored
+//  , {
+//    rowMode: 'array', // 'scalar'
+//    maxRows: 1000,
+//    isPartial: true,
+//  }
+  )
+*/
   
   const columns = records [COLUMNS]
 
