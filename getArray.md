@@ -1,6 +1,8 @@
 This [DbClientPg](DbClientPg)'s asynchronous method executes the given `sql` with the given `params` list (or the given [DbQuery](https://github.com/do-/node-doix-db/wiki/DbQuery)) and returns the limited portion of the resulting record set as an [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array).
 
 The returned value has an extra property `[Symbol.for ('columns')]`: the array of result column definitions in form of `{name, type}` objects.
+
+If the 1st parameter is a [DbQuery](https://github.com/do-/node-doix-db/wiki/DbQuery) with an `offset` option set, the extra property `[Symbol.for ('count')]` is added to the array. It contains the result of the corresponding `SELECT COUNT (*) ...` with `LIMIT ... OFFSET` and all `LEFT JOIN`s removed.
  
 ```js
   const COLUMNS = Symbol.for ('columns')
@@ -20,7 +22,7 @@ The returned value has an extra property `[Symbol.for ('columns')]`: the array o
   const records = await db.getArray (
     db.model.createQuery (['in_data', 
       {filters: ['status', '=', 100]}
-    ])
+    ], {order: ['label'], limit: 10, offset: 0})
 //  , null // ignored
 //  , {
 //    rowMode: 'array', // 'scalar'
