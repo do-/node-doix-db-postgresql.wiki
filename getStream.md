@@ -9,6 +9,16 @@ This [DbClientPg](DbClientPg)'s asynchronous method executes the given `sql` wit
 //  , {rowMode: 'array'}
   )
 
+/* or:
+  const is = await db.getStream (
+    db.model.createQuery (['in_data',
+      {filters: ['status', '=', 100]}
+    ])
+//  , null // ignored
+//  , {rowMode: 'array'}
+  )
+*/
+
   is.pipe (someWritable)
 ```
 
