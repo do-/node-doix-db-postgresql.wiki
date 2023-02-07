@@ -1,4 +1,4 @@
-This [DbClientPg](DbClientPg)'s asynchronous method executes the given `sql` with the given `params` list and returns the first record fetched as a plain Object or an Array of values.
+This [DbClientPg](DbClientPg)'s asynchronous method executes the given `sql` with the given `params` list (or the given [DbQuery](https://github.com/do-/node-doix-db/wiki/DbQuery)) and returns the first record fetched as a plain Object or an Array of values.
 
 For a an empty selection, `options.notFound` (`{}` by default) is returned or thrown (if it is an Error instance).
 
