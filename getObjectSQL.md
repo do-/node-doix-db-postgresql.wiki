@@ -1,6 +1,6 @@
 This internal method used by [getObject](getObject) generates a
 
-```js
+```sql
 SELECT * FROM ${qname} WHERE ${pk[0]}=? AND ${pk[1]}=? AND ... ${pk[n]}=?
 ```
 
