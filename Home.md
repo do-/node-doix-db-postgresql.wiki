@@ -7,5 +7,6 @@
       * [getStream](getStream)
     * data manipulation methods
       * [do](do)
+      * [insert](insert)
       * [update](update)
   * [DbLangPg](DbLangPg)
