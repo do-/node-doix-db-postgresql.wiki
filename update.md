@@ -10,6 +10,8 @@ The 2nd agrument is the data object (the record to be stored) that must contain:
 * all primary key (`pk`) components;
 * all properties with known new values.
 
+Non-changing fields (e. g. all fetched with previous [getObject](getObject)) may be present in `data` or omitted from it.
+
 `undefined` and unknown properties are silently ignored.
 
 `null`s for non-`nullable` `columns` mean reset to `DEFAULT` values.
