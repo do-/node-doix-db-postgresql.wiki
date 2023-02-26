@@ -6,4 +6,10 @@ await db.update ('users', {id: 1, id_role: 1, label: 'Administrator'})
 
 The 1st argument is the name of a [DbRelation](https://github.com/do-/node-doix-db/wiki/DbRelation) (most probably [DbTable](https://github.com/do-/node-doix-db/wiki/DbTable)) in a [db.model](https://github.com/do-/node-doix-db/wiki/DbModel).
 
-The data object (2nd agrument) must contain:
+The 2nd agrument is the data object (the record to be stored) that must contain:
+* all primary key (`pk`) components;
+* all properties with known new values.
+
+`undefined` and unknown properties are silently ignored.
+
+`null`s for non-`nullable` `columns` mean reset to `DEFAULT` values.
