@@ -3,7 +3,11 @@ This [DbClientPg](DbClientPg)'s asynchronous method asserts that there exists a 
 The record may be created or updated to the new state. Technically, an `INSERT ... ON CONFLICT ... DO UPDATE` statement is executed.
 
 ```js
-await db.upsert ('user_options', {id_user: 1, id_option: 10, value: true}, {key: ['id_user', 'id_option']})
+await db.upsert (
+  'user_options', 
+   {id_user: 1, id_option: 10, value: true}, 
+   {key: ['id_user', 'id_option']}
+)
 ```
 
 The 1st argument is the name of a [DbRelation](https://github.com/do-/node-doix-db/wiki/DbRelation) (most probably [DbTable](https://github.com/do-/node-doix-db/wiki/DbTable)) in a [db.model](https://github.com/do-/node-doix-db/wiki/DbModel).
