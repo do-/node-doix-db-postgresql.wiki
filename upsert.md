@@ -5,8 +5,15 @@ The record may be created or updated to the new state. Technically, an `INSERT .
 ```js
 await db.upsert (
   'user_options', 
-   {id_user: 1, id_option: 10, value: true}, 
-   {key: ['id_user', 'id_option']}
+   {
+     id_user: 1, 
+     id_option: 10, 
+     value: true.
+   }, 
+   {key: [
+     'id_user', 
+     'id_option',
+   ]}
 )
 ```
 
