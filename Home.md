@@ -9,4 +9,5 @@
       * [do](do)
       * [insert](insert)
       * [update](update)
+      * [upsert](upsert)
   * [DbLangPg](DbLangPg)
