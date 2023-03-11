@@ -25,6 +25,11 @@ Returns the `sql` string with all comments stripped off and `?`s replaced with `
 ## `genDropViews (model)`
 For a given `model`, this generator yields one `['DROP VIEW IF EXISTS ... CASCADE']` array with all the views quoted names, or nothing.
 
+## `genUpsertParamsSql` 
+For a given [DbRelation](DbRelation) `name`, the `data` object representing a single record and the `{key: [...]}` option, returns an array or parameters followed by an `INSERT INTO ... (f1, f2, ... fn) VALUES (?, ?,... ?) ON CONFLICT (${key}) DO UPDATE SET f1=EXCLUDED.f1,f2=EXCLUDED.f2,...fn=EXCLUDED.fn` SQL string.
+
+This is the base [genInsertParamsSql](https://github.com/do-/node-doix-db/wiki/DbLang#geninsertparamssql) method with the addition of `ON CONFLICT` clause to implement the [upsert](upsert) operation.
+
 ## `genCreateMockViews (model)`
 For a given `model`, this generator yields one [`[genCreateMockView ()]`](https://github.com/do-/node-doix-db/wiki/DbLang#gencreatemockview) result per view.
 
