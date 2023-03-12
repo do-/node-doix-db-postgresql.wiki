@@ -32,7 +32,7 @@ For a given [DbRelation](DbRelation) `name`, its `columns` list and a bag of `op
 For a given bag of `options`, returns the `WITH (...)` clause to be used by `genCopyFromSql`. For an empty object, returns a zero length string.
 
 ## `genCopyFromSqlOption` 
-For given option `name` (in upper case) and `value`, returns the string representation of `value` good to be used by `genCopyFromSqlOptions`.
+For a given option `name` (in upper case) and the corresponding `value`, returns the string representation of `value` good to be used by `genCopyFromSqlOptions`.
 
 ## `genUpsertParamsSql` 
 For a given [DbRelation](DbRelation) `name`, the `data` object representing a single record and the `{key: [...]}` option, returns an array or parameters followed by an `INSERT INTO ... (f1, f2, ... fn) VALUES (?, ?,... ?) ON CONFLICT (${key}) DO UPDATE SET f1=EXCLUDED.f1,f2=EXCLUDED.f2,...fn=EXCLUDED.fn` SQL string.
