@@ -25,6 +25,15 @@ Returns the `sql` string with all comments stripped off and `?`s replaced with `
 ## `genDropViews (model)`
 For a given `model`, this generator yields one `['DROP VIEW IF EXISTS ... CASCADE']` array with all the views quoted names, or nothing.
 
+## `genCopyFromSql` 
+For a given [DbRelation](DbRelation) `name`, its `columns` list and a bag of `options`, returns the [`COPY t (c1, c2... cn) FROM STDIN WITH (...)`](https://www.postgresql.org/docs/current/sql-copy.html) statement source.
+
+## `genCopyFromSqlOptions` 
+For a given bag of `options`, returns the `WITH (...)` clause to be used by `genCopyFromSql`. For an empty object, returns a zero length string.
+
+## `genCopyFromSqlOption` 
+For given option `name` (in upper case) and `value`, returns the string representation of `value` good to be used by `genCopyFromSqlOptions`.
+
 ## `genUpsertParamsSql` 
 For a given [DbRelation](DbRelation) `name`, the `data` object representing a single record and the `{key: [...]}` option, returns an array or parameters followed by an `INSERT INTO ... (f1, f2, ... fn) VALUES (?, ?,... ?) ON CONFLICT (${key}) DO UPDATE SET f1=EXCLUDED.f1,f2=EXCLUDED.f2,...fn=EXCLUDED.fn` SQL string.
 
