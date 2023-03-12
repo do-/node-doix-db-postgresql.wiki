@@ -6,8 +6,12 @@
           * [getScalar](getScalar)
       * [getStream](getStream)
     * data manipulation methods
-      * [do](do)
-      * [insert](insert)
-      * [update](update)
-      * [upsert](upsert)
+      * general
+        * [do](do)
+      * inserting new data
+        * [insert](insert)
+        * [putStream](putStream)
+      * modifying existing data
+        * [update](update)
+        * [upsert](upsert)
   * [DbLangPg](DbLangPg)
