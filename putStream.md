@@ -7,8 +7,8 @@ The result is an instance of a class provided by [pg-copy-streams](https://githu
 
   const os = await db.putStream (
     'payments'
-    , ['article', 'amount'] 
-    , {
+    , ['article', 'amount'] // mandatory
+    , {                     // optional; names are case insensitive
 //    FORMAT: 'text',
 //    FREEZE: false,
 //    DELIMITER: '\t',
