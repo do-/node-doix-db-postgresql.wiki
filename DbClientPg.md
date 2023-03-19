@@ -21,7 +21,11 @@ Instances are created by [DbPoolPg](DbPoolPg) objects, part of [Application](htt
 | Name | Description
 | ---- | ---------- |
 | [do](do) | Execute an arbitrary statement
+| [insert](insert) | Insert a single record
+| [update](update) | Update a single record
+| [upsert](upsert) | Upsert (INSERT ON CONFLICT UPDATE) a single record
 | [getScalar](getScalar) | Select a single field value
 | [getObject](getObject) | Select a single record as an [Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)
 | [getArray](getArray) | Select a limited sequence of records as an [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)
 | [getStream](getStream) | Select an unlimited sequence of records as a [Readable](https://nodejs.org/dist/latest/docs/api/stream.html#readable-streams) stream
+| [putStream](putStream) | Provide a writable stream for a bulk load
