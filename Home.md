@@ -1,7 +1,7 @@
 * [DbPoolPg](DbPoolPg)
   * [DbClientPg](DbClientPg)
     * data fetching methods
-      * [getArray](getArray) [getArrayOnly](getArrayOnly)
+      * [getArray](getArray) [getArrayBySql](getArrayBySql)
         * [getObject](getObject)
           * [getScalar](getScalar)
       * [getStream](getStream)
