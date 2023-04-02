@@ -6,7 +6,7 @@ It is an internal method used in [getArray](getArray) implementation.
   const COLUMNS = Symbol.for ('columns')
   const {db} = this
 
-  const records = await db.getArrayOnly (
+  const records = await db.getArrayBySql (
     'SELECT * FROM in_data WHERE status = ?'
     , [100] 
 //  , {
