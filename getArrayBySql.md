@@ -1,4 +1,4 @@
-This [DbClientPg](DbClientPg)'s asynchronous method executes the given `sql` with the given `params` list and returns the limited portion of the resulting record set as an [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array).
+This [DbClientPg](DbClientPg)'s asynchronous method executes the given `sql` with the given `params` list (but, unlike more general [getArray](getArray), not a [DbQuery](https://github.com/do-/node-doix-db/wiki/DbQuery) instance -- hence the name) and returns the limited portion of the resulting record set as an [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array).
 
 It is an internal method used in [getArray](getArray) implementation.
  
