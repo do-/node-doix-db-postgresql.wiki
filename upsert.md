@@ -1,6 +1,6 @@
 This [DbClientPg](DbClientPg)'s asynchronous method asserts that there exists a record in a given table with given values.
 
-The record may be created or updated to the new state. Technically, an `INSERT ... ON CONFLICT ... DO UPDATE` statement is executed.
+The record may be created or updated to the new state. Technically, an `INSERT ... ON CONFLICT ... DO UPDATE` statement is executed. (Note: to make use of `ON CONFLICT DO NOTHING` feature, the [insert](insert) method with the `onlyIfMissing` option is provided).
 
 ```js
 await db.upsert (
