@@ -18,4 +18,6 @@ The 3nd agrument is the bag of options
 
 |Name|Description|
 |-|-|
-|`onlyIfMissing`|If `true`, the `INSERT` statement is appended with the `ON CONFLICT DO NOTHING` clause, so in case of any unique key violation no data is changed at all. (To use `ON CONFLICT DO UPDATE` feature, the [upsert](upsert) method is provided|
+|`onlyIfMissing`|If `true`, the `INSERT` statement is appended with the `ON CONFLICT DO NOTHING` clause, so in case of any unique key violation no data is changed at all. 
+
+Note: to use `ON CONFLICT DO UPDATE` feature, the [upsert](upsert) method is provided|
