@@ -28,4 +28,5 @@ Instances are created by [DbPoolPg](DbPoolPg) objects, part of [Application](htt
 | [getObject](getObject) | Select a single record as an [Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)
 | [getArray](getArray) | Select a limited sequence of records as an [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)
 | [getStream](getStream) | Select an unlimited sequence of records as a [Readable](https://nodejs.org/dist/latest/docs/api/stream.html#readable-streams) stream
+| [getStreamOfExistingTables](getStreamOfExistingTables) | Lists tables as a [Readable](https://nodejs.org/dist/latest/docs/api/stream.html#readable-streams) stream of [DbTable](https://github.com/do-/node-doix-db/wiki/DbTable) objects 
 | [putStream](putStream) | Provide a writable stream for a bulk load
