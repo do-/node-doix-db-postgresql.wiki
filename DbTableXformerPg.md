@@ -1,0 +1,1 @@
+`DbTableXformerPg` is a [Transform stream](https://nodejs.org/docs/latest/api/stream.html#class-streamtransform) used internally by the [getStreamOfExistingTables](getStreamOfExistingTables) method for boxing the result of [getStream](getStream) for  as a stream of [DbColumn](https://github.com/do-/node-doix-db/wiki/DbColumn) instances.
