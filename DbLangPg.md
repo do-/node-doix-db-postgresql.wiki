@@ -48,8 +48,5 @@ For a given `model`, this generator yields one `['CREATE VIEW ...']` array per v
 ## `genDDL (model)`
 For a given `model`, this generator yields a sequence of `[sql, params]` arrays to render the underlying database structure up to date with the `model` by executing with [`db.do`](do). As of this writing, only views are recreated.
 
-## `getCanonicalTypeName`
-For a given string acceptable data type name, returns its synonym from [pg-types](https://github.com/brianc/node-pg-types/blob/master/lib/builtins.js).
-
 ## `genSelectColumnsSql ()`
 Returns the SQL used by [getStreamOfExistingTables](getStreamOfExistingTables). As of now, it is a getter for a constant string.
