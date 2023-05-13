@@ -5,7 +5,7 @@ Methods of this class have no access to any database on their own, they deal wit
 An instance of `DbLangPg` or its descendant is available as `.lang` property of each [DbPoolPg](DbPoolPg) and [DbClientPg](DbClientPg) object.
 
 # Constants
-`DbLangPg.MAP_TYPE_ID_2_NAME` and `DbLangPg.MAP_TYPE_NAME_2_ID` are PostgreSQL type Maps loaded from [pg-types](https://github.com/brianc/node-pg-types/blob/master/lib/builtins.js).
+`DbLangPg.MAP_TYPE_ID_2_NAME` is the reverse PostgreSQL type map loaded from [pg-types](https://github.com/brianc/node-pg-types/blob/master/lib/builtins.js).
 
 # Methods
 ## `toParamsSql (query)`
