@@ -36,6 +36,30 @@ For a given [DbRelation](DbRelation) `name`, the `data` object representing a si
 
 This is the base [genInsertParamsSql](https://github.com/do-/node-doix-db/wiki/DbLang#geninsertparamssql) method with the addition of `ON CONFLICT` clause to implement the [upsert](upsert) operation.
 
+## `genCreate (dbObject)`
+For a given [DbObject](https://github.com/do-/node-doix-db/wiki/DbObject), returns the corresponding `CREATE` statement presuming the prior absence of the object in a database. Actually, is a wrapper around `genCreateTable` rejecting all other types.
+
+## `genColumn (column)`
+For a given [DbColumn](https://github.com/do-/node-doix-db/wiki/DbColumn), returns the corresponding SQL fragment to be interpolated in `CREATE TABLE` / `ALTER TABLE ADD COLUMN`.
+
+## `genReCreateTable (dbTable)`
+For a given [dbTable](https://github.com/do-/node-doix-db/wiki/dbTable), returns the corresponding [`CREATE TABLE`](https://www.postgresql.org/docs/current/sql-createtable.html) statement.
+
+## `genReCreate (dbObject)`
+For a given [DbObject](https://github.com/do-/node-doix-db/wiki/DbObject), returns the `CREATE OR UPDATE` statement asserting its existence in 
+the database. Actually, is a wrapper around `genReCreateView` rejecting all other types.
+
+## `genReCreateView (dbView)`
+For a given [DbView](https://github.com/do-/node-doix-db/wiki/DbView), returns the `CREATE OR UPDATE` statement for that SQL view.
+
+## `genReCreateAsMock (dbObject)`
+For a given [DbObject](https://github.com/do-/node-doix-db/wiki/DbObject), returns the `CREATE OR UPDATE` statement asserting the existence of its mock: the properly structured object that can be created in a totally independent way, i. e. in an empty database (without any source data tables, so, relying on constants only).
+
+Actually, is a wrapper around `genReCreateViewAsMock` rejecting all other types.
+
+## `genReCreateViewAsMock (dbView)`
+For a given [DbView](https://github.com/do-/node-doix-db/wiki/DbView), returns the `CREATE OR UPDATE` statement for a SQL view returning one record of properly named an typed `NULL` values.
+
 ## `genDDL ()`
 Implements the DDL script [generation](https://github.com/do-/node-doix-db/wiki/DbLang#genddl-) for [DbMigrationPlan](https://github.com/do-/node-doix-db/wiki/DbMigrationPlan).
 
