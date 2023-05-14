@@ -22,9 +22,6 @@ Returns the `sql` string with all comments stripped off and `?`s replaced with `
 
 `?` occurring right after `::jsonb ` are not replaced (to let use [JSONB operators](https://www.postgresql.org/docs/current/functions-json.html)).
 
-## `genDropViews (model)`
-For a given `model`, this generator yields one `['DROP VIEW IF EXISTS ... CASCADE']` array with all the views quoted names, or nothing.
-
 ## `genCopyFromSql` 
 For a given [DbRelation](DbRelation) `name`, its `columns` list and a bag of `options`, returns the [`COPY t (c1, c2... cn) FROM STDIN WITH (...)`](https://www.postgresql.org/docs/current/sql-copy.html) statement source.
 
@@ -39,14 +36,8 @@ For a given [DbRelation](DbRelation) `name`, the `data` object representing a si
 
 This is the base [genInsertParamsSql](https://github.com/do-/node-doix-db/wiki/DbLang#geninsertparamssql) method with the addition of `ON CONFLICT` clause to implement the [upsert](upsert) operation.
 
-## `genCreateMockViews (model)`
-For a given `model`, this generator yields one [`[genCreateMockView ()]`](https://github.com/do-/node-doix-db/wiki/DbLang#gencreatemockview) result per view.
-
-## `genCreateViews (model)`
-For a given `model`, this generator yields one `['CREATE VIEW ...']` array per view.
-
-## `genDDL (model)`
-For a given `model`, this generator yields a sequence of `[sql, params]` arrays to render the underlying database structure up to date with the `model` by executing with [`db.do`](do). As of this writing, only views are recreated.
+## `genDDL ()`
+Implements the DDL script [generation](https://github.com/do-/node-doix-db/wiki/DbLang#genddl-) for [DbMigrationPlan](https://github.com/do-/node-doix-db/wiki/DbMigrationPlan).
 
 ## `genSelectColumnsSql ()`
 Returns the SQL used by [getStreamOfExistingTables](getStreamOfExistingTables). As of now, it is a getter for a constant string.
