@@ -36,6 +36,12 @@ For a given [DbRelation](DbRelation) `name`, the `data` object representing a si
 
 This is the base [genInsertParamsSql](https://github.com/do-/node-doix-db/wiki/DbLang#geninsertparamssql) method with the addition of `ON CONFLICT` clause to implement the [upsert](upsert) operation.
 
+## `genAlter (asIs, toBe)`
+For a given pair of [DbObject](https://github.com/do-/node-doix-db/wiki/DbObject)s, returns the corresponding `ALTER` statement rendering the database object described by `asIs` complying to `toBe`. Actually, is a wrapper around `genAlterTable` rejecting all other types.
+
+## `genAlterTable (asIs, toBe)`
+For a given pair of [dbTable](https://github.com/do-/node-doix-db/wiki/dbTable)s describing the actual table structure and the required one, returns the corresponding [`ALTER TABLE`](https://www.postgresql.org/docs/current/sql-altertable.html) statement.
+
 ## `genCreate (dbObject)`
 For a given [DbObject](https://github.com/do-/node-doix-db/wiki/DbObject), returns the corresponding `CREATE` statement presuming the prior absence of the object in a database. Actually, is a wrapper around `genCreateTable` rejecting all other types.
 
