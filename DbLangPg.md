@@ -45,9 +45,6 @@ For a given pair of [dbTable](https://github.com/do-/node-doix-db/wiki/dbTable)s
 ## `genCreate (dbObject)`
 For a given [DbObject](https://github.com/do-/node-doix-db/wiki/DbObject), returns the corresponding `CREATE` statement presuming the prior absence of the object in a database. Actually, is a wrapper around `genCreateTable` rejecting all other types.
 
-## `genColumn (column)`
-For a given [DbColumn](https://github.com/do-/node-doix-db/wiki/DbColumn), returns the corresponding SQL fragment to be interpolated in `CREATE TABLE` / `ALTER TABLE ADD COLUMN`.
-
 ## `genReCreateTable (dbTable)`
 For a given [dbTable](https://github.com/do-/node-doix-db/wiki/dbTable), returns the corresponding [`CREATE TABLE`](https://www.postgresql.org/docs/current/sql-createtable.html) statement.
 
