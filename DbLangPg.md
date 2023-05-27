@@ -64,7 +64,10 @@ Actually, is a wrapper around `genReCreateViewAsMock` rejecting all other types.
 For a given [DbView](https://github.com/do-/node-doix-db/wiki/DbView), returns the `CREATE OR UPDATE` statement for a SQL view returning one record of properly named an typed `NULL` values.
 
 ## `genDropTableForeignKeys (dbTable)`
-For a given table definition fetched from the actual database, returns the `ALTER TABLE ... DROP CONSTRAINT ` for all its foreign keys. It's presumed that `dbTable._fk_names` must be a non-empty array of constraint names.
+For a given table definition fetched from the actual database, returns the `ALTER TABLE ... DROP CONSTRAINT` for all its foreign keys. It's presumed that `dbTable._fk_names` must be a non-empty array of constraint names.
+
+## `genCreateForeignKeys ()`
+This part of `genDDL ()` generates `ALTER TABLE ... ADD FOREIGN KEY ... NOT VALID` for each [DbReference](https://github.com/do-/node-doix-db/wiki/DbReference)s pointing to a [DbTable](https://github.com/do-/node-doix-db/wiki/DbTable).
 
 ## `genDDL ()`
 Implements the DDL script [generation](https://github.com/do-/node-doix-db/wiki/DbLang#genddl-) for [DbMigrationPlan](https://github.com/do-/node-doix-db/wiki/DbMigrationPlan).
