@@ -69,6 +69,12 @@ For a given table definition fetched from the actual database, returns the `ALTE
 ## `genCreateForeignKeys ()`
 This part of `genDDL ()` generates `ALTER TABLE ... ADD FOREIGN KEY ... NOT VALID` for each [DbReference](https://github.com/do-/node-doix-db/wiki/DbReference) pointing to a [DbTable](https://github.com/do-/node-doix-db/wiki/DbTable).
 
+## `genDropTableTriggers (dbTable)`
+For a given table definition fetched from the actual database, returns the `DROP FUNCTION IF EXISTS ... CASCADE` for all its trigger procedures. It's presumed that `dbTable._trg_proc_names` must be a non-empty array of trigger procedure names.
+
+## `genCreateTriggers ()`
+This part of `genDDL ()` generates `CREATE FUNCTION...; CREATE TRIGGER...` for each [DbTrigger](https://github.com/do-/node-doix-db/wiki/DbTrigger) of each [DbTable](https://github.com/do-/node-doix-db/wiki/DbTable) described in model.
+
 ## `genDDL ()`
 Implements the DDL script [generation](https://github.com/do-/node-doix-db/wiki/DbLang#genddl-) for [DbMigrationPlan](https://github.com/do-/node-doix-db/wiki/DbMigrationPlan).
 
