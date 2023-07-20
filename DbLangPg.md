@@ -55,8 +55,8 @@ For a given [DbObject](https://github.com/do-/node-doix-db/wiki/DbObject), retur
 For a given [dbTable](https://github.com/do-/node-doix-db/wiki/dbTable), returns the corresponding [`CREATE TABLE`](https://www.postgresql.org/docs/current/sql-createtable.html) statement.
 
 ## `genReCreate (dbObject)`
-For a given [DbObject](https://github.com/do-/node-doix-db/wiki/DbObject), returns the `CREATE OR UPDATE` statement asserting its existence in 
-the database. Actually, is a wrapper around `genReCreateView` rejecting all other types.
+For a given [DbObject](https://github.com/do-/node-doix-db/wiki/DbObject), returns the `CREATE OR REPLACE` statement or the like, asserting its existence in 
+the database. 
 
 ## `genReCreateView (dbView)`
 For a given [DbView](https://github.com/do-/node-doix-db/wiki/DbView), returns the corresponding `CREATE OR REPLACE` statement.
@@ -76,7 +76,7 @@ Actually, is a wrapper around `genReCreateViewAsMock` rejecting all other types.
 For a given [DbView](https://github.com/do-/node-doix-db/wiki/DbView), returns the `CREATE OR UPDATE` statement for a SQL view returning one record of properly named an typed `NULL` values.
 
 ## `genReCreateFunctionAsMock (dbView)`
-For a given [DbFunction](https://github.com/do-/node-doix-db/wiki/DbFunction), returns the [`DROP FUNCTION`, `CREATE FUNCTION`] statements to guarantee the existence of a function with zero dependencies, the required signature and the proper return type (it returns NULL).
+For a given [DbFunction](https://github.com/do-/node-doix-db/wiki/DbFunction), returns the [`DROP FUNCTION`, `CREATE FUNCTION`] statements to guarantee the existence of a function with zero dependencies, the required signature and the proper return type (it returns NULL). The explicit `DROP` is necessary for the case when the return type is changing.
 
 ## `genReCreateProcedureAsMock (dbView)`
 For a given [DbProcedure](https://github.com/do-/node-doix-db/wiki/DbProcedure), returns the `CREATE OR REPLACE PROCEDURE` statement to guarantee the existence of a procedure with zero dependencies and the required signature (doing nothing).
