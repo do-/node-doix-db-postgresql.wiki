@@ -25,6 +25,12 @@ Returns the `sql` string with all comments stripped off and `?`s replaced with `
 ## `genCopyFromSql` 
 For a given [DbRelation](DbRelation) `name`, its `columns` list and a bag of `options`, returns the [`COPY t (c1, c2... cn) FROM STDIN WITH (...)`](https://www.postgresql.org/docs/current/sql-copy.html) statement source.
 
+## `genRoutineArgShort` 
+For a given [DbRoutineParameter](https://github.com/do-/node-doix-db/wiki/DbRoutineParameter), returns its `${mode} ${type}` to be interpolated into a `DROP FUNCTION` statement.
+
+## `genRoutineArgFull` 
+For a given [DbRoutineParameter](https://github.com/do-/node-doix-db/wiki/DbRoutineParameter), returns its `${mode} ${qName} ${type} = ${default}` to be interpolated into a `CREATE FUNCTION` statement.
+
 ## `genCopyFromSqlOptions` 
 For a given bag of `options`, returns the `WITH (...)` clause to be used by `genCopyFromSql`. For an empty object, returns a zero length string.
 
@@ -62,6 +68,12 @@ Actually, is a wrapper around `genReCreateViewAsMock` rejecting all other types.
 
 ## `genReCreateViewAsMock (dbView)`
 For a given [DbView](https://github.com/do-/node-doix-db/wiki/DbView), returns the `CREATE OR UPDATE` statement for a SQL view returning one record of properly named an typed `NULL` values.
+
+## `genReCreateFunctionAsMock (dbView)`
+For a given [DbFunction](https://github.com/do-/node-doix-db/wiki/DbFunction), returns the [`DROP FUNCTION`, `CREATE FUNCTION`] statements to guarantee the existence of a function with zero dependencies, the required signature and the proper return type (it returns NULL).
+
+## `genReCreateProcedureAsMock (dbView)`
+For a given [DbProcedure](https://github.com/do-/node-doix-db/wiki/DbProcedure), returns the `CREATE OR REPLACE PROCEDURE` statement to guarantee the existence of a procedure with zero dependencies and the required signature (doing nothing).
 
 ## `genDropTableForeignKeys (dbTable)`
 For a given table definition fetched from the actual database, returns the `ALTER TABLE ... DROP CONSTRAINT` for all its foreign keys. It's presumed that `dbTable._fk_names` must be a non-empty array of constraint names.
