@@ -59,7 +59,13 @@ For a given [DbObject](https://github.com/do-/node-doix-db/wiki/DbObject), retur
 the database. Actually, is a wrapper around `genReCreateView` rejecting all other types.
 
 ## `genReCreateView (dbView)`
-For a given [DbView](https://github.com/do-/node-doix-db/wiki/DbView), returns the `CREATE OR UPDATE` statement for that SQL view.
+For a given [DbView](https://github.com/do-/node-doix-db/wiki/DbView), returns the corresponding `CREATE OR REPLACE` statement.
+
+## `genReCreateFunction (dbFunction)`
+For a given [DbFunction](https://github.com/do-/node-doix-db/wiki/DbFunction), returns the corresponding `CREATE OR REPLACE` statement.
+
+## `genReCreateProcedure (dbProcedure)`
+For a given [DbProcedure](https://github.com/do-/node-doix-db/wiki/DbProcedure), returns the corresponding `CREATE OR REPLACE` statement.
 
 ## `genReCreateAsMock (dbObject)`
 For a given [DbObject](https://github.com/do-/node-doix-db/wiki/DbObject), returns the `CREATE OR UPDATE` statement asserting the existence of its mock: the properly structured object that can be created in a totally independent way, i. e. in an empty database (without any source data tables, so, relying on constants only).
