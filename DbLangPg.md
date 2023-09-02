@@ -97,7 +97,7 @@ This part of `genDDL ()` generates `CREATE FUNCTION...; CREATE TRIGGER...` for e
 This part of `genDDL ()` invokes `genCreateIndex ()` for each [DbIndex](https://github.com/do-/node-doix-db/wiki/DbIndex) described in model and yields its result. Each time, all indexes are processed this way but, due to the `IF NOT EXIST` option, only new ones are created. Unlike table columns, existing index definitions are not checked anyhow. So, changing model after first deployment can lead to inconsistencies in index structures.
 
 ## `genCreateIndex ()`
-For a given [DbIndex](https://github.com/do-/node-doix-db/wiki/DbIndex), this method returns the `CREATE INDEX ... IF NOT EXIST...` statement text. The only options supported for now are:
+For a given [DbIndex](https://github.com/do-/node-doix-db/wiki/DbIndex), this method returns the `CREATE INDEX ... IF NOT EXIST...` statement text. The only `options` supported for now are:
 * `UNIQUE`
 * `WHERE ...`
 
