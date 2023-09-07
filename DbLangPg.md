@@ -93,6 +93,9 @@ For a given table definition fetched from the actual database, returns the `DROP
 ## `genCreateTriggers ()`
 This part of `genDDL ()` generates `CREATE FUNCTION...; CREATE TRIGGER...` for each [DbTrigger](https://github.com/do-/node-doix-db/wiki/DbTrigger) of each [DbTable](https://github.com/do-/node-doix-db/wiki/DbTable) described in model.
 
+## `genUpsertData ()`
+This part of `genDDL ()` generates `INSERT INTO ... ON CONFLICT DO UPDATE ...` for each [DbTable](https://github.com/do-/node-doix-db/wiki/DbTable) described in model with a `data` section.
+
 ## `genCreateIndexes ()`
 This part of `genDDL ()` invokes `genCreateIndex ()` for each [DbIndex](https://github.com/do-/node-doix-db/wiki/DbIndex) described in model and yields its result. Each time, all indexes are processed this way but, due to the `IF NOT EXIST` option, only new ones are created. Unlike table columns, existing index definitions are not checked anyhow. So, changing model after first deployment can lead to inconsistencies in index structures.
 
