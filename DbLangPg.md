@@ -17,10 +17,10 @@ For given `[...params, sql]` array, `limit` and `offset` values:
 * pushes `limit` and `offset` into `params` 
 * and repushes there appends `sql` with `LIMIT ? OFFSET ?` appended.
 
-## `normalizeSQL (sql)`
-Returns the `sql` string with all comments stripped off and `?`s replaced with `$1`, `$2` and so on.
+## `normalizeSQL ({sql})`
+Rewrites the `sql` property stripping off all comments and replacing `?`s with `$1`, `$2` and so on.
 
-`?` occurring right after `::jsonb ` are not replaced (to let use [JSONB operators](https://www.postgresql.org/docs/current/functions-json.html)).
+`?` occurring right after `::jsonb ` are left intact (to let use [JSONB operators](https://www.postgresql.org/docs/current/functions-json.html)).
 
 ## `genCopyFromSql` 
 For a given [DbRelation](DbRelation) `name`, its `columns` list and a bag of `options`, returns the [`COPY t (c1, c2... cn) FROM STDIN WITH (...)`](https://www.postgresql.org/docs/current/sql-copy.html) statement source.
