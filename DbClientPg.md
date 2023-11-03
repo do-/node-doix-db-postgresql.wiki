@@ -9,6 +9,32 @@ This [inherited](https://github.com/do-/node-doix-db/wiki/DbClient#insert-tablen
 |-|-|
 |`onlyIfMissing`|If `true`, the `INSERT` statement is appended with the `ON CONFLICT DO NOTHING` clause, so in case of any unique key violation no data is changed at all. (Note: the `ON CONFLICT DO UPDATE` feature is available through the use of the [upsert](upsert) method)|
 
+## `upsert (tableName, record, options)`
+This asynchronous method asserts that there exists a record in a given table with given values.
+
+The record may be created or updated to the new state. Technically, an `INSERT ... ON CONFLICT ... DO UPDATE` statement is executed. (Note: the `ON CONFLICT DO NOTHING` feature is available through the use of the [insert](insert) method with the `onlyIfMissing` option).
+
+```js
+await db.upsert (
+  'user_options', 
+   {
+     id_user: 1, 
+     id_option: 10, 
+     value: true.
+   }, 
+   {key: [
+     'id_user', 
+     'id_option',
+   ]}
+)
+```
+
+The 1st argument is the name of a [DbRelation](https://github.com/do-/node-doix-db/wiki/DbRelation) (most probably [DbTable](https://github.com/do-/node-doix-db/wiki/DbTable)) in a [db.model](https://github.com/do-/node-doix-db/wiki/DbModel).
+
+The 2nd agrument is the data object: the record to be stored. Normally, its properties must correspond by name to the `columns`. Unknown properties are silently ignored. And so are `undefined` properties -- unlike `null` valued fields that do appear in the generated SQL (and may cause errors when set to `NOT NULL` columns).
+
+The 3rd agrument is the object containing the `key` option: the array of column names to be mentioned in the `ON CONFLICT` clause.
+
 ## `putStream (tableName, columns, options)`
 This  asynchronous method returns a binary [Writable stream](https://nodejs.org/docs/latest/api/stream.html#writable-streams) corresponding to a [COPY FROM STDIN](https://www.postgresql.org/docs/current/sql-copy.html) statement.
 
