@@ -3,13 +3,14 @@
 # Methods
 See [parent class](https://github.com/do-/node-doix-db/wiki/DbClient#methods)
 
-## `insert (tableName, record, options)`
+## Data manipulation
+### `insert (tableName, record, options)`
 This [inherited](https://github.com/do-/node-doix-db/wiki/DbClient#insert-tablename-record-options) method supports an extra option:
 |Name|Description|
 |-|-|
 |`onlyIfMissing`|If `true`, the `INSERT` statement is appended with the `ON CONFLICT DO NOTHING` clause, so in case of any unique key violation no data is changed at all. (Note: the `ON CONFLICT DO UPDATE` feature is available through the use of the [upsert](upsert) method)|
 
-## `upsert (tableName, record, options)`
+### `upsert (tableName, record, options)`
 This asynchronous method asserts that there exists a record in a given table with given values.
 
 The record may be created or updated to the new state. Technically, an `INSERT ... ON CONFLICT ... DO UPDATE` statement is executed. (Note: the `ON CONFLICT DO NOTHING` feature is available through the use of the [insert](insert) method with the `onlyIfMissing` option).
@@ -35,7 +36,7 @@ The 2nd agrument is the data object: the record to be stored. Normally, its prop
 
 The 3rd agrument is the object containing the `key` option: the array of column names to be mentioned in the `ON CONFLICT` clause.
 
-## `putStream (tableName, columns, options)`
+### `putStream (tableName, columns, options)`
 This  asynchronous method returns a binary [Writable stream](https://nodejs.org/docs/latest/api/stream.html#writable-streams) corresponding to a [COPY FROM STDIN](https://www.postgresql.org/docs/current/sql-copy.html) statement.
 
 The result is an instance of a class provided by [pg-copy-streams](https://github.com/brianc/node-pg-copy-streams).
@@ -70,3 +71,6 @@ await new Promise ((ok, fail) => {
 
 }
 ```
+## Special
+### `getStreamOfExistingTables ()`
+This asynchronous method fetches the list of all tables of a currently connected database as a [Readable](https://nodejs.org/dist/latest/docs/api/stream.html#readable-streams) stream of [DbTable](https://github.com/do-/node-doix-db/wiki/DbTable) objects.
