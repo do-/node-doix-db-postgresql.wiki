@@ -18,7 +18,7 @@ For given `[...params, sql]` array, `limit` and `offset` values:
 * and repushes there appends `sql` with `LIMIT ? OFFSET ?` appended.
 
 ## `normalizeSQL ({sql})`
-Rewrites the `sql` property stripping off all comments and replacing `?`s with `$1`, `$2` and so on.
+Rewrites the `sql` property stripping off all comments, normalizing whitespace and replacing `?`s with `$1`, `$2` and so on.
 
 `?` occurring right after `::jsonb ` are left intact (to let use [JSONB operators](https://www.postgresql.org/docs/current/functions-json.html)).
 
