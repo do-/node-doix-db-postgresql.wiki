@@ -2,6 +2,13 @@
 
 # Methods
 See [parent class](https://github.com/do-/node-doix-db/wiki/DbClient#methods)
+
+## `insert (tableName, record, options)`
+This [inherited](https://github.com/do-/node-doix-db/wiki/DbClient#insert-tablename-record-options) method supports an extra option
+|Name|Description|
+|-|-|
+|`onlyIfMissing`|If `true`, the `INSERT` statement is appended with the `ON CONFLICT DO NOTHING` clause, so in case of any unique key violation no data is changed at all. (Note: the `ON CONFLICT DO UPDATE` feature is available through the use of the [upsert](upsert) method)|
+
 ## `putStream (tableName, columns, options)`
 This  asynchronous method returns a binary [Writable stream](https://nodejs.org/docs/latest/api/stream.html#writable-streams) corresponding to a [COPY FROM STDIN](https://www.postgresql.org/docs/current/sql-copy.html) statement.
 
