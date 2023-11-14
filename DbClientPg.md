@@ -4,7 +4,7 @@
 See [parent class](https://github.com/do-/node-doix-db/wiki/DbClient#methods)
 
 ## Data manipulation
-### `insert (tableName, record, options)`
+### `insertObject (tableName, record, options)`
 This [inherited](https://github.com/do-/node-doix-db/wiki/DbClient#insert-tablename-record-options) method supports an extra option:
 |Name|Description|
 |-|-|
