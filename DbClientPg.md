@@ -36,11 +36,6 @@ The 2nd agrument is the data object: the record to be stored. Normally, its prop
 
 The 3rd agrument is the object containing the `key` option: the array of column names to be mentioned in the `ON CONFLICT` clause.
 
-### `putStream (tableName, columns, options)`
-For `options.objectMode` set to `true`, returns `putObjectStream (tableName, columns, options)`.
-For `options.objectMode` set to `false` or missing, returns `putBinaryStream (tableName, columns, options)`.
-Otherwise, throws an error.
-
 ### `putObjectStream (tableName, columns, options)`
 This asynchronous method returns an instance of [DbCsvPrinter](https://github.com/do-/node-doix-db/wiki/DbCsvPrinter) piped into the `putBinaryStream (tableName, columns, options)` result. So, this is a writable object stream ready to accept records to be inserted into `tableName`. Only `columns` will be written, other records' fields are ignored.
 
