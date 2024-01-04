@@ -72,6 +72,17 @@ await new Promise ((ok, fail) => {
 
 }
 ```
+
+## Transaction support
+### `begin ()`
+This asynchronous method executes `BEGIN` and sets the `txn` property to `{}`.
+
+### `commit ()`
+This asynchronous method executes `COMMIT` and sets the `txn` property to `null`.
+
+### `rollback ()`
+This asynchronous method executes `ROLLBACK` and sets the `txn` property to `null`.
+
 ## Special
 ### `getStreamOfExistingTables ()`
-This asynchronous method fetches the list of all tables of a currently connected database as a [Readable](https://nodejs.org/dist/latest/docs/api/stream.html#readable-streams) stream of [DbTable](https://github.com/do-/node-doix-db/wiki/DbTable) objects.
+This asynchronous method fetches the list of all tables of a currently connected database as a [Readable](https://nodejs.org/dist/latest/docs/api/stream.html#readable-streams) stream of [DbTable](https://github.com/do-/node-doix-db/wiki/DbTable) objects.  
