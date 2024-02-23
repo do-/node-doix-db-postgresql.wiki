@@ -4,7 +4,7 @@
 See [parent class](https://github.com/do-/node-doix-db/wiki/DbClient#methods)
 
 ## General
-### `call (routineName, params)`
+### `invoke (routineName, params)`
 Calls a user defined function or procedure (described by the model). Returns the result for a [DbFunction](https://github.com/do-/node-doix-db/wiki/DbFunction), `undefined` otherwise.
 
 ## Data manipulation
