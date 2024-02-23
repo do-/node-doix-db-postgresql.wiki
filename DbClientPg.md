@@ -3,6 +3,10 @@
 # Methods
 See [parent class](https://github.com/do-/node-doix-db/wiki/DbClient#methods)
 
+## General
+### `call (routineName, params)`
+Calls a user defined function or procedure (described by the model). Returns the result for a [DbFunction](https://github.com/do-/node-doix-db/wiki/DbFunction), `undefined` otherwise.
+
 ## Data manipulation
 ### `insertObject (tableName, record, options)`
 This [inherited](https://github.com/do-/node-doix-db/wiki/DbClient#insertobject-tablename-record-options) method supports an extra option:
