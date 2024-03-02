@@ -3,6 +3,6 @@
 # Reference
 * [DbClientPg](DbClientPg) — main API
 * [DbPoolPg](DbPoolPg) — connections pool
-* [DbNotificationRouterPg](DbNotificationRouterPg) — notifications listener
+* [DbNotificationListenerPg](DbNotificationListenerPg) — notifications listener
 * [DbLangPg](DbLangPg) — SQL generator 
 * [DbTableXformerPg](DbTableXformerPg) — a helper class for reading DB metainformation
