@@ -1,11 +1,11 @@
-`DbNotificationRouterPg` is a `doix` [Router](https://github.com/do-/node-doix/wiki/Router) that [LISTEN](https://www.postgresql.org/docs/current/sql-listen.html)s to a PostrgreSQL notification channel and forwards the incoming strings to registered processors.
+`DbNotificationListenerPg` is a `doix` [Router](https://github.com/do-/node-doix/wiki/Router) that [LISTEN](https://www.postgresql.org/docs/current/sql-listen.html)s to a PostrgreSQL notification channel and forwards the incoming strings to registered processors.
 
 # Constructor
 
 ```js
-const {DbNotificationRouterPg} = require ('doix-db-postgresql')
+const {DbNotificationListenerPg} = require ('doix-db-postgresql')
 
-const router = new DbNotificationRouterPg ({
+const router = new DbNotificationListenerPg ({
     db: {host: '127.0.0.1', port: 5432},
     channel: 'myChannel',
 })
