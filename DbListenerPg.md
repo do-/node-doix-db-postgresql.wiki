@@ -5,13 +5,13 @@
 ```js
 const {DbListenerPg} = require ('doix-db-postgresql')
 
-const router = new DbListenerPg ({
+const dbl = new DbListenerPg ({
     db: {host: '127.0.0.1', port: 5432},
 })
 
 // add message processors here
 
-awaitrouter.listen ()
+await dbl.listen ()
 ```
 
 The only parameter here is the bag of options.
