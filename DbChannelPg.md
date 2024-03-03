@@ -16,13 +16,12 @@ const mailChannel = new DbChannelPg (app, {
 })
 ```
 # Constructor
-The signature here is just like the [parent class](https://github.com/do-/node-doix/wiki/JobSource). Only some specific option added, see below.
+The signature here is just like the [parent class](https://github.com/do-/node-doix/wiki/JobSource). Only the `name` option is added.
 
 ## Options
 | Name | Description
 | ---- | -- |
 | `name` | what to [LISTEN](https://www.postgresql.org/docs/current/sql-listen.html) on
-| `on` | a bag of event handlers (inherited)
 
 # Methods
 ## `process (notification)`
