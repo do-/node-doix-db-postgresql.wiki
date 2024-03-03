@@ -13,7 +13,8 @@ dbl.add (new DbChannelPg (app1, {
   name: 'hotline',
   on: {
     start: function () {
-//    this.rq = JSON.parse (this.notification.payload) // Generic example
+//    this.rq = {type: 'mail', action: 'send', id: this.notification.payload)
+//    this.rq = JSON.parse (this.notification.payload) // Generic example, be careful
     },
   },
 }))
