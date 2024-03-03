@@ -7,7 +7,6 @@ const {DbNotificationListenerPg} = require ('doix-db-postgresql')
 
 const router = new DbNotificationListenerPg ({
     db: {host: '127.0.0.1', port: 5432},
-    channel: 'myChannel',
 })
 
 // add message processors here
@@ -21,7 +20,6 @@ The only parameter here is the bag of options.
 | Name | Description
 | ----------| - 
 | `db` | options forwarded to the [native](https://node-postgres.com/apis/pool#new-pool) constructor
-| `channel` | name of the channel to [LISTEN](https://www.postgresql.org/docs/current/sql-listen.html) to
 
 ## Events
 | Name | Description
