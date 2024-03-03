@@ -7,6 +7,7 @@ const {DbListenerPg} = require ('doix-db-postgresql')
 
 const dbl = new DbListenerPg ({
     db: {host: '127.0.0.1', port: 5432},
+    logger
 })
 
 dbl.add (new DbChannelPg (app1, {
