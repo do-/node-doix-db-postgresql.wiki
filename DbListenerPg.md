@@ -9,7 +9,16 @@ const dbl = new DbListenerPg ({
     db: {host: '127.0.0.1', port: 5432},
 })
 
-// add message processors here
+dbl.add (new DbChannelPg (app1, {
+  name: 'hotline',
+  on: {
+    start: function () {
+//    this.rq = JSON.parse (this.notification.payload) // Generic example
+    },
+  },
+}))
+
+// dbl.add (new DbChannelPg (app2, {...}) 
 
 await dbl.listen ()
 ```
