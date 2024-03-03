@@ -11,7 +11,7 @@ const router = new DbListenerPg ({
 
 // add message processors here
 
-router.listen ()
+awaitrouter.listen ()
 ```
 
 The only parameter here is the bag of options.
