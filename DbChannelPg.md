@@ -21,8 +21,8 @@ The signature here is just like the [parent class](https://github.com/do-/node-d
 ## Options
 | Name | Description
 | ---- | -- |
-| `on` | a bag of event handlers (inherited)
 | `name` | what to [LISTEN](https://www.postgresql.org/docs/current/sql-listen.html) on
+| `on` | a bag of event handlers (inherited)
 
 # Methods
 ## `process (notification)`
