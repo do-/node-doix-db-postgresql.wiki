@@ -5,5 +5,6 @@
 * [DbPoolPg](DbPoolPg) — connections pool
 * [DbListenerPg](DbListenerPg) — notifications listener
   * [DbChannelPg](DbChannelPg) — notifications channel
+  * [DbListenerLifeCycleTrackerPg](DbListenerLifeCycleTrackerPg) — listener's life cycle tacker
 * [DbLangPg](DbLangPg) — SQL generator 
 * [DbTableXformerPg](DbTableXformerPg) — a helper class for reading DB metainformation
