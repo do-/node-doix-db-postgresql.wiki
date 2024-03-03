@@ -5,4 +5,4 @@ Normally, this object is created automatically with [DbListenerPg](DbListenerPg)
 
 # Methods
 ## `startMessage ()`
-Returns `prefix` + 'started listening for DB notifications at ...'
+Returns `prefix` + 'started listening for DB notifications'
