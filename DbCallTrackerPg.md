@@ -4,4 +4,4 @@ It's the default for [DbPoolPg](https://github.com/do-/node-doix-db-postgresql/w
 
 # Methods
 ## `noticeMessage (noticeMessage)`
-Returns a single line text representing a node-postgres' [https://node-postgres.com/apis/client#notice](NoticeMessage).
+Returns a single line text representing a node-postgres' (https://node-postgres.com/apis/client#notice)[NoticeMessage].
