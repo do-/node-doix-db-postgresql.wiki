@@ -2,6 +2,7 @@
 
 # Reference
 * [DbClientPg](DbClientPg) — main API
+  * [DbCallTrackerPg](DbCallTrackerPg) — log records generator
 * [DbPoolPg](DbPoolPg) — connections pool
 * [DbListenerPg](DbListenerPg) — notifications listener
   * [DbChannelPg](DbChannelPg) — notifications channel
