@@ -8,8 +8,8 @@ See [parent class](https://github.com/do-/node-doix-db/wiki/DbClient#methods)
 Calls a user defined function or procedure (described by the model). Returns the result for a [DbFunction](https://github.com/do-/node-doix-db/wiki/DbFunction), a [DbCall](https://github.com/do-/node-doix-db/wiki/DbCall) instance () otherwise.
 
 ## Data manipulation
-### `insertObject (tableName, record, options)`
-This [inherited](https://github.com/do-/node-doix-db/wiki/DbClient#insertobject-tablename-record-options) method supports an extra option:
+### `insertRecord (tableName, record, options)`
+This [inherited](https://github.com/do-/node-doix-db/wiki/DbClient#insertrecord-tablename-record-options) method supports an extra option:
 |Name|Description|
 |-|-|
 |`onlyIfMissing`|If `true`, the `INSERT` statement is appended with the `ON CONFLICT DO NOTHING` clause, so in case of any unique key violation no data is changed at all. (Note: the `ON CONFLICT DO UPDATE` feature is available through the use of the [upsert](upsert) method)|
