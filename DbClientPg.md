@@ -10,9 +10,16 @@ Calls a user defined function or procedure (described by the model). Returns the
 ## Data manipulation
 ### `insertRecord (tableName, record, options)`
 This [inherited](https://github.com/do-/node-doix-db/wiki/DbClient#insertrecord-tablename-record-options) method supports an extra option:
-|Name|Description|
-|-|-|
-|`onlyIfMissing`|If `true`, the `INSERT` statement is appended with the `ON CONFLICT DO NOTHING` clause, so in case of any unique key violation no data is changed at all. (Note: the `ON CONFLICT DO UPDATE` feature is available through the use of the [upsert](upsert) method)|
+|Name|Type|Description|
+|-|-|-|
+|`onlyIfMissing`|Boolean|If `true`, the `INSERT` statement is appended with the `ON CONFLICT DO NOTHING` clause, so in case of any unique key violation no data is changed at all. (Note: the `ON CONFLICT DO UPDATE` feature is available through the use of the [upsert](upsert) method)|
+|`result`|String|Type of the expected return value (see below)|
+#### `result` options
+|Name|Default|Return value|
+|-|-|-|
+|`call`|unless `onlyIfMissing`|The [DbCall](https://github.com/do-/node-doix-db/wiki/DbCall) instance, as per the inherited implementation
+|`status`|when `onlyIfMissing`|`true` if a new record was inserted, `false` otherwise
+|`record`| |The record just created, if any, `undefined` otherwise
 
 ### `upsert (tableName, record, options)`
 This asynchronous method asserts that there exists a record in a given table with given values.
