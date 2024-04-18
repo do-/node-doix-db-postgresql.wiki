@@ -44,3 +44,6 @@ const app = new Application ({
 ## `acquire ()`
 This mandatory method is implemented by calling the native [connect ()](https://node-postgres.com/apis/pool#connect).model	a [DbModel](https://github.com/do-/node-doix-db/wiki/DbModel) representing the database structure
 globals	an object of properties to be injected in each resource as is. For function valued properties, this works like using mixins.
+
+## `isSameDbAs (dbPoolPg)`
+Returns `booean` value indicating whether the argument is a DbPoolPg instance using the same `host`, `port`, `database` and `user` connection parameters as `this`.
