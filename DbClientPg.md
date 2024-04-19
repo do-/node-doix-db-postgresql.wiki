@@ -85,14 +85,18 @@ await new Promise ((ok, fail) => {
 ```
 
 ## Transaction support
+
+### `isAutoCommit ()`
+Returns the boolean value indicating whether `txn` is not set.
+
 ### `begin ()`
 This asynchronous method executes `BEGIN` and sets the `txn` property to `{}`.
 
 ### `commit ()`
-This asynchronous method executes `COMMIT` and sets the `txn` property to `null`.
+With `txn` previously set, this asynchronous method executes `COMMIT` and sets the `txn` property to `null`. Otherwise, does nothing.
 
 ### `rollback ()`
-This asynchronous method executes `ROLLBACK` and sets the `txn` property to `null`.
+With `txn` previously set, this asynchronous method executes `ROLLBACK` and sets the `txn` property to `null`. Otherwise, does nothing.
 
 ## Special
 ### `getStreamOfExistingTables ()`
