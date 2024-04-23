@@ -93,10 +93,10 @@ Returns the boolean value indicating whether `txn` is not set.
 This asynchronous method executes `BEGIN` and sets the `txn` property to `{}`.
 
 ### `commit ()`
-With `txn` previously set, this asynchronous method executes `COMMIT` and sets the `txn` property to `null`. Otherwise, does nothing.
+With `txn` previously set, this asynchronous method executes `COMMIT` and sets the `txn` property to `null`. Otherwise, does nothing. Called automatically by `release ()` unless `this.job.error` is set.
 
 ### `rollback ()`
-With `txn` previously set, this asynchronous method executes `ROLLBACK` and sets the `txn` property to `null`. Otherwise, does nothing.
+With `txn` previously set, this asynchronous method executes `ROLLBACK` and sets the `txn` property to `null`. Otherwise, does nothing. Called automatically by `release ()` if `this.job.error` is set.
 
 ### `release ()`
 This asynchronous method called automatically at [Job](https://github.com/do-/node-doix/wiki/Job)'s `finish` event, returns the `raw` connection to the pool. Unless `isAutoCommit ()` is true on enter, either `commit ()` or `rollback ()` is called previously, based on `this.job.error`.
