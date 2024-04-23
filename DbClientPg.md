@@ -99,7 +99,7 @@ With `txn` previously set, this asynchronous method executes `COMMIT` and sets t
 With `txn` previously set, this asynchronous method executes `ROLLBACK` and sets the `txn` property to `null`. Otherwise, does nothing.
 
 ### `release ()`
-This asynchronous method called automatically at [Job](https://github.com/do-/node-doix/wiki/Job)'s `finish` event, returns the `raw` connection to the pool. Unless `isAutoCommit ()`, either `commit ()` or `rollback ()` is called previously, based on `this.job.error`.
+This asynchronous method called automatically at [Job](https://github.com/do-/node-doix/wiki/Job)'s `finish` event, returns the `raw` connection to the pool. Unless `isAutoCommit ()` is true on enter, either `commit ()` or `rollback ()` is called previously, based on `this.job.error`.
  
 ## Special
 ### `getStreamOfExistingTables ()`
