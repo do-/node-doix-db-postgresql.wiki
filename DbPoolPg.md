@@ -45,5 +45,8 @@ const app = new Application ({
 This mandatory method is implemented by calling the native [connect ()](https://node-postgres.com/apis/pool#connect).model	a [DbModel](https://github.com/do-/node-doix-db/wiki/DbModel) representing the database structure
 globals	an object of properties to be injected in each resource as is. For function valued properties, this works like using mixins.
 
+## `isToBegin (dbClientPg)`
+Returns `booean` value indicating whether a `BEGIN` statement must be issued before any other by the given `dbClientPg`. Used internally by [onAcquire](https://github.com/do-/node-doix-db/wiki/DbPool#onacquire-db). In the default implementation, always returns `false`. Presumed to use the `dbClientPg.job.rq` value, e. g. check for magic parameter names like `'action'`.
+
 ## `isSameDbAs (dbPoolPg)`
 Returns `booean` value indicating whether the argument is a DbPoolPg instance using the same `host`, `port`, `database` and `user` connection parameters as `this`.
