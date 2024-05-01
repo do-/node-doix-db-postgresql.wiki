@@ -4,8 +4,8 @@
 See [parent class](https://github.com/do-/node-doix-db/wiki/DbClient#methods)
 
 ## General
-### `invoke (routineName, params)`
-Calls a PostgreSQL function or a user defined [DbFunction](https://github.com/do-/node-doix-db/wiki/DbFunction) / [DbProcedure](https://github.com/do-/node-doix-db/wiki/DbProcedure). For `DbProcedure`, returns a [DbCall](https://github.com/do-/node-doix-db/wiki/DbCall) instance; otherwise, the sclar value returned by the function.
+### `invoke (name, params)`
+Calls a [PostgreSQL function](https://www.postgresql.org/docs/current/functions.html) or a user defined [DbFunction](https://github.com/do-/node-doix-db/wiki/DbFunction) / [DbProcedure](https://github.com/do-/node-doix-db/wiki/DbProcedure) ([found](https://github.com/do-/node-doix-db/wiki/DbModel#find) by `name`). For `DbProcedure`, returns a [DbCall](https://github.com/do-/node-doix-db/wiki/DbCall) instance; otherwise, the sclar value returned by the function.
 
 ## Data manipulation
 ### `insertRecord (tableName, record, options)`
