@@ -104,3 +104,8 @@ This asynchronous method called automatically at [Job](https://github.com/do-/no
 ## Special
 ### `getStreamOfExistingTables ()`
 This asynchronous method fetches the list of all tables of a currently connected database as a [Readable](https://nodejs.org/dist/latest/docs/api/stream.html#readable-streams) stream of [DbTable](https://github.com/do-/node-doix-db/wiki/DbTable) objects.  
+
+## Events
+| Name | Description
+| ----------| - 
+| `released` | emitted after a successful [release](https://node-postgres.com/apis/pool#releasing-clients) call
