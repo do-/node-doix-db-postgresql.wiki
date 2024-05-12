@@ -13,5 +13,5 @@ See [DbRelation's Properties](https://github.com/do-/node-doix-db/wiki/DbRelatio
 See [DbView's Properties](https://github.com/do-/node-doix-db/wiki/DbView#Properties)
 
 | Name | Type | Description 
-| ------| -- |-- |- |
+| ------| -- |-- |
 | `queue` | `Object` | See below
