@@ -20,5 +20,5 @@ See [DbView's Properties](https://github.com/do-/node-doix-db/wiki/DbView#Proper
 
 | Name | Type | Description | Notes
 | ------| -- |-- |-- |
-| `order` | `String` | The `ORDER BY` clause for selecting records to process first| For FIFO semantics, the oldest ones
+| `order` | `String` | The `ORDER BY` clause for selecting records to process first| For FIFO semantics, oldest first
 | `rq` | `Object` | 
