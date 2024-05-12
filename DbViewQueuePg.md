@@ -16,9 +16,9 @@ See [DbView's Properties](https://github.com/do-/node-doix-db/wiki/DbView#Proper
 | ------| -- |-- |
 | `queue` | `Object` | See below
 
-## `queue` property
+## `queue`
 
 | Name | Type | Description | Notes
 | ------| -- |-- |-- |
 | `order` | `String` | The `ORDER BY` clause for selecting records to process first| For FIFO semantics, oldest first
-| `rq` | `Object` | 
+| `rq` | `Object` | components to add to the [Job](https://github.com/do-/node-doix/wiki/Job)'s `rq` property | Normally, `type` and `action`
