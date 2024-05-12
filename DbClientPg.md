@@ -9,7 +9,7 @@ Calls a [PostgreSQL function](https://www.postgresql.org/docs/current/functions.
 
 ## Data fetching
 ### `peek (queue)`
-For a given [DbViewQueuePg](https://github.com/do-/node-doix-db-postgresql/wiki/DbViewQueuePg), this asynchronous method returns the first record in `queue.order`, or `null` if the underlying SQL view is empty. This is a superposition of [getObject (q, p, options)](https://github.com/do-/node-doix-db/wiki/DbClient#getobject-q-p-options) and [genPeekSql](https://github.com/do-/node-doix-db-postgresql/wiki/DbLangPg#genpeeksql-).
+For a given [DbViewQueuePg](https://github.com/do-/node-doix-db-postgresql/wiki/DbViewQueuePg), this asynchronous method returns the first record in `queue.order`, or `null` if the underlying SQL view is empty. This is a superposition of [getObject](https://github.com/do-/node-doix-db/wiki/DbClient#getobject-q-p-options) and [genPeekSql](https://github.com/do-/node-doix-db-postgresql/wiki/DbLangPg#genpeeksql-).
 
 ## Data manipulation
 ### `insertRecord (tableName, record, options)`
