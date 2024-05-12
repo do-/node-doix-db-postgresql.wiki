@@ -9,3 +9,4 @@
   * [DbListenerLifeCycleTrackerPg](DbListenerLifeCycleTrackerPg) — listener's life cycle tacker
 * [DbLangPg](DbLangPg) — SQL generator 
 * [DbTableXformerPg](DbTableXformerPg) — a helper class for reading DB metainformation
+* [DbViewQueuePg](DbViewQueuePg) — [DbView](https://github.com/do-/node-doix-db/wiki/DbView) + queueing parameters
