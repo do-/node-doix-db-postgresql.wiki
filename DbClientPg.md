@@ -7,6 +7,10 @@ See [parent class](https://github.com/do-/node-doix-db/wiki/DbClient#methods)
 ### `invoke (name, params)`
 Calls a [PostgreSQL function](https://www.postgresql.org/docs/current/functions.html) or a user defined [DbFunction](https://github.com/do-/node-doix-db/wiki/DbFunction) / [DbProcedure](https://github.com/do-/node-doix-db/wiki/DbProcedure) ([found](https://github.com/do-/node-doix-db/wiki/DbModel#find) by `name`). For `DbProcedure`, returns a [DbCall](https://github.com/do-/node-doix-db/wiki/DbCall) instance; otherwise, the scalar value returned by the function.
 
+## Data fetching
+### `peek (queue)`
+For a given [DbViewQueuePg](https://github.com/do-/node-doix-db-postgresql/wiki/DbViewQueuePg), this asynchronous method fetches the first record in `queue.order` or `null` if the underlying SQL view is empty. This is a superposition of [getObject (q, p, options)](https://github.com/do-/node-doix-db/wiki/DbClient#getobject-q-p-options) and [genPeekSql](https://github.com/do-/node-doix-db-postgresql/wiki/DbLangPg#genpeeksql-).
+
 ## Data manipulation
 ### `insertRecord (tableName, record, options)`
 This [inherited](https://github.com/do-/node-doix-db/wiki/DbClient#insertrecord-tablename-record-options) method supports an extra option:
