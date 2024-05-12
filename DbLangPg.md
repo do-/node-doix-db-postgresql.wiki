@@ -113,7 +113,7 @@ Implements the DDL script [generation](https://github.com/do-/node-doix-db/wiki/
 ## `genSelectColumnsSql ()`
 Returns the SQL used by [getStreamOfExistingTables](getStreamOfExistingTables). As of now, it is a getter for a constant string.
 
-## `genPeekSQL ()`
+## `genPeekSql ()`
 For a given [DbViewQueuePg](https://github.com/do-/node-doix-db-postgresql/wiki/DbViewQueuePg), returns the SQL fetching complete records in `queue.order`.
 
 ## `getDbObjectClass ()`
