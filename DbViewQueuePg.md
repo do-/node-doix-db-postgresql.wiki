@@ -3,3 +3,15 @@
 At the database level, the [SQL view](https://en.wikipedia.org/wiki/View_(SQL)) is just the same as described by the parent class.
 
 The `queue` property just helps treating the view as a [FIFO queue](https://en.wikipedia.org/wiki/FIFO_(computing_and_electronics)).
+
+# Properties
+
+See [DbObject's Properties](https://github.com/do-/node-doix-db/wiki/DbObject#Properties)
+
+See [DbRelation's Properties](https://github.com/do-/node-doix-db/wiki/DbRelation#Properties)
+
+See [DbView's Properties](https://github.com/do-/node-doix-db/wiki/DbView#Properties)
+
+| Name | Type | Description 
+| ------| -- |-- |- |
+| `queue` | `Object` | See below
