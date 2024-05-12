@@ -22,3 +22,37 @@ See [DbView's Properties](https://github.com/do-/node-doix-db/wiki/DbView#Proper
 | ------| -- |-- |-- |
 | `order` | `String` | The `ORDER BY` clause for selecting records to process first| For FIFO semantics, oldest first
 | `rq` | `Object` | components to add to the [Job](https://github.com/do-/node-doix/wiki/Job)'s `rq` property | Normally, `type` and `action`
+
+# Sample description
+```js
+// module.exports = 
+{
+
+    label: 'Some queue',
+
+    columns: {
+        uuid    : 'uuid      // primary key',
+        ts      : 'timestamp // when created',
+        data    : 'jsonb     // what to send out',
+    },
+    
+    pk: 'uuid',
+
+    queue: {
+        rq: {type: 'some_notifications', action: 'process'},
+        order: 'ts DESC',
+    },
+
+    sql: `
+        SELECT
+            uuid
+            , ts
+            , data
+        FROM
+            base_table
+        WHERE
+            is_to_process // should have an index with that condition
+    `,
+
+}
+```
