@@ -1,8 +1,8 @@
 `DbViewQueuePg` is a [DbView](https://github.com/do-/node-doix-db/wiki/DbView) descendant with the extra property named `queue`.
 
-At the database level, the [SQL view](https://en.wikipedia.org/wiki/View_(SQL)) is just the same as described by the parent class.
+At the database level, the [SQL view](https://en.wikipedia.org/wiki/View_(SQL)) is just the same as described by the parent class. The `queue` property just helps treating the view as a [FIFO queue](https://en.wikipedia.org/wiki/FIFO_(computing_and_electronics)).
 
-The `queue` property just helps treating the view as a [FIFO queue](https://en.wikipedia.org/wiki/FIFO_(computing_and_electronics)).
+Records are presumed to be read sequentially, according to `queue.order`. Each record read should launch a [Job](https://github.com/do-/node-doix/wiki/Job) instance with `job.rq` set to the record content with the addition of `queue.rq`.
 
 # Properties
 
