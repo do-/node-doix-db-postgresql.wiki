@@ -51,7 +51,7 @@ See [DbView's Properties](https://github.com/do-/node-doix-db/wiki/DbView#Proper
         FROM
             base_table
         WHERE
-            is_to_process // should have an index with that condition
+            is_to_process  /* should have an index with that condition */
     `,
 
 }
