@@ -102,12 +102,17 @@ With `txn` previously set, this asynchronous method executes `COMMIT` and sets t
 ### `rollback ()`
 With `txn` previously set, this asynchronous method executes `ROLLBACK` and sets the `txn` property to `null`. Otherwise, does nothing. Called automatically by `release ()` if `this.job.error` is set.
 
+## Pool management
+
 ### `release ()`
 This asynchronous method called automatically at [Job](https://github.com/do-/node-doix/wiki/Job)'s `finish` event, returns the `raw` connection to the pool. 
 
-If there is an active statement, it gets interrupted with [`pg_terminate_backend`](https://www.postgresql.org/docs/current/functions-admin.html#id-1.5.8.33.4.5.2.2.5.1.1.1).
+If there is an active statement, it gets interrupted with `terminate ()`.
 
-Otherwise, unless `isAutoCommit ()` is true on enter, either `commit ()` or `rollback ()` is called previously, based on `this.job.error`.
+Otherwise, unless `isAutoCommit ()` is true on enter, either `commit ()` or `rollback ()` is called prior to releasing, based on `this.job.error`.
+
+### `terminate ()`
+This asynchronous method breaks the PostgreSQL session with [`pg_terminate_backend`](https://www.postgresql.org/docs/current/functions-admin.html#id-1.5.8.33.4.5.2.2.5.1.1.1) and removes the current connection from the pool.
  
 ## Special
 ### `getStreamOfExistingTables ()`
