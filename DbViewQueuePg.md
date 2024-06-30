@@ -45,8 +45,8 @@ For a given [`job`](https://github.com/do-/node-doix/wiki/Job) and a `record` (n
     queue: {
         rq:         {type: 'some_notifications', action: 'process'},
         order:      'ts DESC',
-//      maxPending: 1,                      // by default
-//      lag:        [0, 10, 1000, Infinity] // stop on 3rd error
+//      maxPending: 1,                      // default: order guaranteed
+//      lag:        [0, 10, 1000, Infinity] // example: slow down on errors, stop on 3rd in a row
 //      maxLatency: 10000,                  // execution time limit
 //      on:         {start: function () {...this...}, ...}, 
 //      globals:    ...,
