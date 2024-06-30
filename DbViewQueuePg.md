@@ -43,8 +43,14 @@ For a given [`job`](https://github.com/do-/node-doix/wiki/Job) and a `record` (n
     pk: 'uuid',
 
     queue: {
-        rq: {type: 'some_notifications', action: 'process'},
-        order: 'ts DESC',
+        rq:         {type: 'some_notifications', action: 'process'},
+        order:      'ts DESC',
+//      maxPending: 1,                      // by default
+//      lag:        [0, 10, 1000, Infinity] // stop on 3rd error
+//      maxLatency: 10000,                  // execution time limit
+//      on:         {start: function () {...this...}, ...}, 
+//      globals:    ...,
+//      generators: ...,
     },
 
     sql: `
