@@ -10,3 +10,11 @@ See [JobSource's Properties](https://github.com/do-/node-doix/wiki/JobSource#Pro
 | Name | Type | Description | Notes
 | ------| -- |-- |-- |
 | `order` | `String` | The `ORDER BY` clause for selecting records to process first| For FIFO semantics, oldest first
+
+# Methods
+## `process ()`
+If `maxPending` is exhausted by `pending.size` (the queue is busy) or the underlying SQL view is empty, does nothing.
+
+Fetches the first record in `order` from the SQL view and calls [createJob ()](https://github.com/do-/node-doix/wiki/JobSource#createjob-rq--) using the record as the `rq` argument.
+
+Unless an error is thrown, schedules the next `process ()` call to the job's `finished` event and launces [job.toComplete ()](https://github.com/do-/node-doix/wiki/Job#tocomplete-)
