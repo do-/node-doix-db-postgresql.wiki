@@ -17,4 +17,4 @@ If `maxPending` is exhausted by `pending.size` (the queue is busy) or the underl
 
 Fetches the first record in `order` from the SQL view and calls [createJob ()](https://github.com/do-/node-doix/wiki/JobSource#createjob-rq--) using the record as the `rq` argument.
 
-Unless an error is thrown, schedules the next `process ()` call to the job's `finished` event and launces [job.toComplete ()](https://github.com/do-/node-doix/wiki/Job#tocomplete-)
+Unless an error is thrown, schedules the next `process ()` call to the job's `finished` event and launches [job.toComplete ()](https://github.com/do-/node-doix/wiki/Job#tocomplete-)
