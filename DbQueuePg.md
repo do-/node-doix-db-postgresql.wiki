@@ -15,8 +15,6 @@ See [JobSource's Properties](https://github.com/do-/node-doix/wiki/JobSource#Pro
 
 # Methods
 ## `process ()`
-If `maxPending` is exhausted by `pending.size` (the queue is busy) or the underlying SQL view is empty, does nothing.
+If `maxPending` is exhausted by `pending.size` (the queue is busy), does nothing.
 
-Fetches the first record in `order` from the SQL view and calls [createJob ()](https://github.com/do-/node-doix/wiki/JobSource#createjob-rq--) using the record as the `rq` argument.
-
-Unless an error is thrown, schedules the next `process ()` call to the job's `finished` event and launches [job.toComplete ()](https://github.com/do-/node-doix/wiki/Job#tocomplete-)
+Otherwise, creates a new [Job](https://github.com/do-/node-doix/wiki/Job), sets `onJobStart` and `onJobFinished` to its `start` and `finished` events and launches its execution.
