@@ -9,9 +9,9 @@ Never to be called directly. Instances of this class are inner to [DbViewQueuePg
 
 See [JobSource's Properties](https://github.com/do-/node-doix/wiki/JobSource#Properties)
 
-| Name | Type | Description | Notes
+| Name | Type | Description 
 | ------| -- |-- |-- |
-| `order` | `String` | The `ORDER BY` clause for selecting records to process first | For FIFO semantics, oldest first
+| `view` | [DbViewQueuePg](https://github.com/do-/node-doix-db-postgresql/wiki/DbViewQueuePg) | The data source to `peek` in
 
 # Methods
 ## `peek (job)`
