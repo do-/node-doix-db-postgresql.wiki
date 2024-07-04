@@ -11,10 +11,8 @@ See [JobSource's Properties](https://github.com/do-/node-doix/wiki/JobSource#Pro
 
 | Name | Type | Description | Notes
 | ------| -- |-- |-- |
-| `order` | `String` | The `ORDER BY` clause for selecting records to process first| For FIFO semantics, oldest first
+| `order` | `String` | The `ORDER BY` clause for selecting records to process first | For FIFO semantics, oldest first
 
 # Methods
-## `process ()`
-If `maxPending` is exhausted by `pending.size` (the queue is busy), does nothing.
-
-Otherwise, creates a new [Job](https://github.com/do-/node-doix/wiki/Job), sets `onJobStart` and `onJobFinished` to its `start` and `finished` events and launches its execution.
+## `peek (job)`
+Finds the `job`'s connection to the proper database
