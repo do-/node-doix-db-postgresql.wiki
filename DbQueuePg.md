@@ -10,7 +10,7 @@ Never to be called directly. Instances of this class are inner to [DbViewQueuePg
 See [JobSource's Properties](https://github.com/do-/node-doix/wiki/JobSource#Properties)
 
 | Name | Type | Description 
-| ------| -- |-- |-- |
+| ------| -- |-- |
 | `view` | [DbViewQueuePg](https://github.com/do-/node-doix-db-postgresql/wiki/DbViewQueuePg) | The data source to `peek` in
 
 # Methods
