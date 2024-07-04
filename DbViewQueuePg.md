@@ -21,7 +21,6 @@ See [DbView's Properties](https://github.com/do-/node-doix-db/wiki/DbView#Proper
 | Name | Type | Description | Notes
 | ------| -- |-- |-- |
 | `order` | `String` | The `ORDER BY` clause for selecting records to process first| For FIFO semantics, oldest first
-| `rq` | `Object` | components to add to the [Job](https://github.com/do-/node-doix/wiki/Job)'s `rq` property | Normally, `type` and `action`
 
 # Methods
 ## `setRq (job, record)`
@@ -43,8 +42,8 @@ For a given [`job`](https://github.com/do-/node-doix/wiki/Job) and a `record` (n
     pk: 'uuid',
 
     queue: {
-        rq:         {type: 'some_notifications', action: 'process'},
         order:      'ts DESC',
+        rq:         {type: 'some_notifications', action: 'process'},
 //      maxPending: 1,                      // default: order guaranteed
 //      lag:        [0, 10, 1000, Infinity] // example: slow down on errors, stop on 3rd in a row
 //      maxLatency: 10000,                  // execution time limit
