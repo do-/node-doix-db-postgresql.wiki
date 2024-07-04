@@ -15,4 +15,4 @@ See [JobSource's Properties](https://github.com/do-/node-doix/wiki/JobSource#Pro
 
 # Methods
 ## `peek (job)`
-Finds the `job`'s connection to the proper database
+Finds the `job`'s connection to the proper database and uses its [peek (queue)](https://github.com/do-/node-doix-db-postgresql/wiki/DbClientPg#peek-queue) to fetch the next request parameters.
