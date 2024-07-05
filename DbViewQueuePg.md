@@ -14,11 +14,11 @@ See [DbView's Properties](https://github.com/do-/node-doix-db/wiki/DbView#Proper
 
 | Name | Type | Description 
 | ------| -- |-- |
-| `queue` | [DbQueuePg](https://github.com/do-/node-doix-db-postgresql/wiki/DbQueuePg) | 
+| `queue` | [DbQueuePg](https://github.com/do-/node-doix-db-postgresql/wiki/DbQueuePg) | the [JobSource](https://github.com/do-/node-doix/wiki/JobSource) with this queue as the data source
 
 # Methods
-## `setRq (job, record)`
-For a given [`job`](https://github.com/do-/node-doix/wiki/Job) and a `record` (normally, fetched with [peek](https://github.com/do-/node-doix-db-postgresql/wiki/DbClientPg#peek-queue)), sets `job.rq` to the `record` contents with the addition of `queue.rq`. For a `null` record, sets `job.rq` to the empty object `{}` (thus, preventing any further operations not raising any error).
+## `setLang (lang)`
+Besides `super.setLang (lang)`, creates a [DbQueuePg](https://github.com/do-/node-doix-db-postgresql/wiki/DbQueuePg) instance 
 
 # Sample description
 ```js
