@@ -24,5 +24,12 @@ The signature here is just like the [parent class](https://github.com/do-/node-d
 | `name` | what to [LISTEN](https://www.postgresql.org/docs/current/sql-listen.html) on
 
 # Methods
+## `getQueue (notification)`
+Returns a [Queue](https://github.com/do-/node-doix/wiki/Queue) instance based on the `notification` value, or `null` if the `notification` doesn't correspond to any queue.
+
+In the base implementation, [find](https://github.com/do-/node-doix-db/wiki/DbModel#find)s the queue by `notification` as name in the [DbModel](https://github.com/do-/node-doix-db/wiki/DbModel).
+
 ## `process (notification)`
-Creates a new [Job](https://github.com/do-/node-doix/wiki/Job) instance, injects `notification`, sets event handlers and launches the execution.
+If `getQueue (notification)` returns a non-`null` value (thus, a [Queue](https://github.com/do-/node-doix/wiki/Queue) instance), calls its [check ()](https://github.com/do-/node-doix/wiki/Queue#check-) method.
+
+Otherwise, creates a new [Job](https://github.com/do-/node-doix/wiki/Job) instance, injects `notification`, sets event handlers and launches the execution.
