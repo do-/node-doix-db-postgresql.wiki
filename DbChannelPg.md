@@ -22,6 +22,7 @@ The signature here is just like the [parent class](https://github.com/do-/node-d
 | Name | Description
 | ---- | -- |
 | `name` | what to [LISTEN](https://www.postgresql.org/docs/current/sql-listen.html) on
+| `models` | [Set](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set) of [DbModel](https://github.com/do-/node-doix-db/wiki/DbModel)s of all [DbPoolPg](https://github.com/do-/node-doix-db-postgresql/wiki/DbPoolPg) from the `app.pools` connected to the same database as the `listener`
 
 # Methods
 ## `getQueue (notification)`
@@ -33,3 +34,5 @@ In the base implementation, [find](https://github.com/do-/node-doix-db/wiki/DbMo
 If `getQueue (notification)` returns a non-`null` value (thus, a [Queue](https://github.com/do-/node-doix/wiki/Queue) instance), calls its [check ()](https://github.com/do-/node-doix/wiki/Queue#check-) method.
 
 Otherwise, creates a new [Job](https://github.com/do-/node-doix/wiki/Job) instance, injects `notification`, sets event handlers and launches the execution.
+
+## `setRouter (listener)`
