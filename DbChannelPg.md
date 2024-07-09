@@ -28,7 +28,7 @@ The signature here is just like the [parent class](https://github.com/do-/node-d
 ## `getQueue (notification)`
 Returns a [Queue](https://github.com/do-/node-doix/wiki/Queue) instance based on the `notification` value, or `undefined` if the `notification` doesn't correspond to any queue.
 
-In the base implementation, scans `this.models` trying to [find](https://github.com/do-/node-doix-db/wiki/DbModel#find)s the queue by `notification` as name.
+In the base implementation, scans `this.models` trying to [find](https://github.com/do-/node-doix-db/wiki/DbModel#find)s the queue by `notification.payload` as name.
 
 ## `process (notification)`
 If `getQueue (notification)` returns a non-`null` value (thus, a [Queue](https://github.com/do-/node-doix/wiki/Queue) instance), calls its [check ()](https://github.com/do-/node-doix/wiki/Queue#check-) method.
