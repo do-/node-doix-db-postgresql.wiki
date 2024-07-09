@@ -26,7 +26,7 @@ The signature here is just like the [parent class](https://github.com/do-/node-d
 
 # Methods
 ## `getQueue (notification)`
-Returns a [Queue](https://github.com/do-/node-doix/wiki/Queue) instance based on the `notification` value, or `null` if the `notification` doesn't correspond to any queue.
+Returns a [Queue](https://github.com/do-/node-doix/wiki/Queue) instance based on the `notification` value, or `undefined` if the `notification` doesn't correspond to any queue.
 
 In the base implementation, [find](https://github.com/do-/node-doix-db/wiki/DbModel#find)s the queue by `notification` as name in the [DbModel](https://github.com/do-/node-doix-db/wiki/DbModel).
 
