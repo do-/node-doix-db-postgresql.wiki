@@ -24,6 +24,8 @@ The signature here is just like the [parent class](https://github.com/do-/node-d
 | `name` | what to [LISTEN](https://www.postgresql.org/docs/current/sql-listen.html) on
 
 ## Properties
+Both properties below are set when the  channel is plugged into some [DbListenerPg](https://github.com/do-/node-doix-db-postgresql/wiki/DbListenerPg) by calling its [.add ()](https://github.com/do-/node-doix/wiki/Router#add-process-test) method.
+
 | Name | Description
 | ---- | -- |
 | `listener` | The [DbListenerPg](https://github.com/do-/node-doix-db-postgresql/wiki/DbListenerPg) instance this channel is attached to
