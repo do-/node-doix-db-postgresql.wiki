@@ -34,6 +34,3 @@ In the base implementation, scans `this.models` trying to [find](https://github.
 If `getQueue (notification)` returns a non-`null` value (thus, a [Queue](https://github.com/do-/node-doix/wiki/Queue) instance), calls its [check ()](https://github.com/do-/node-doix/wiki/Queue#check-) method.
 
 Otherwise, creates a new [Job](https://github.com/do-/node-doix/wiki/Job) instance, injects `notification`, sets event handlers and launches the execution.
-
-## `setRouter (listener)`
-Extends the original [setRouter](https://github.com/do-/node-doix/wiki/JobSource#setrouter-router): scans `this.app.pools` and fills in `models`.
