@@ -22,6 +22,10 @@ The signature here is just like the [parent class](https://github.com/do-/node-d
 | Name | Description
 | ---- | -- |
 | `name` | what to [LISTEN](https://www.postgresql.org/docs/current/sql-listen.html) on
+
+## Properties
+| Name | Description
+| ---- | -- |
 | `models` | [Set](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set) of [DbModel](https://github.com/do-/node-doix-db/wiki/DbModel)s of all [DbPoolPg](https://github.com/do-/node-doix-db-postgresql/wiki/DbPoolPg) from the `app.pools` connected to the same database as the `listener`
 
 # Methods
