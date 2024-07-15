@@ -1,6 +1,7 @@
 `DbListenerPg` is a `doix` [Router](https://github.com/do-/node-doix/wiki/Router) that [LISTEN](https://www.postgresql.org/docs/current/sql-listen.html)s to a PostrgreSQL notification channel and forwards the incoming strings to registered processors: normally, 
 * [DbServicePg](https://github.com/do-/node-doix-db-postgresql/wiki/DbServicePg) 
 * [DbQueuesRouterPg](https://github.com/do-/node-doix-db-postgresql/wiki/DbQueuesRouterPg)
+
 instances.
 
 # Constructor
