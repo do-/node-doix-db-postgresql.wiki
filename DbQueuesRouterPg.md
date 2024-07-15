@@ -22,7 +22,7 @@ Returns a [Queue](https://github.com/do-/node-doix/wiki/Queue) instance based on
 In the base implementation, scans `this.models` trying to [find](https://github.com/do-/node-doix-db/wiki/DbModel#find)s the queue by `getQueueName (notification)` as name.
 
 ## `getQueueName (notification)`
-Returns a supposed [Queue](https://github.com/do-/node-doix/wiki/Queue) name based on the `notification` value.
+Returns a supposed [DbViewQueuePg](https://github.com/do-/node-doix-db-postgresql/wiki/DbViewQueuePg) name based on the `notification` value.
 
 In the base implementation, returns `notification.payload` if it's a non empty string, otherwise, throws an Error.
 
