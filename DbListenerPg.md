@@ -3,7 +3,7 @@
 # Constructor
 
 ```js
-const {DbListenerPg} = require ('doix-db-postgresql')
+const {DbListenerPg, DbQueuesRouterPg} = require ('doix-db-postgresql')
 
 const dbl = new DbListenerPg ({
     channel: 'hotline',
@@ -20,7 +20,7 @@ dbl.add (new DbChannelPg (app1, {
   },
 }))
 
-// dbl.add (new DbChannelPg (app2, {...}) 
+// dbl.add (new DbQueuesRouterPg (app2, {...}) 
 
 await dbl.listen ()
 ```
