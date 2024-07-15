@@ -17,11 +17,14 @@ const ch = new DbQueuesRouterPg (app)
 
 # Methods
 ## `getQueue (notification)`
-Returns a [Queue](https://github.com/do-/node-doix/wiki/Queue) instance based on the `notification` value, or `undefined` if the `notification` doesn't correspond to any queue.
+Returns a [Queue](https://github.com/do-/node-doix/wiki/Queue) instance based on the `notification` value or throws an Error if none is found.
 
-In the base implementation, scans `this.models` trying to [find](https://github.com/do-/node-doix-db/wiki/DbModel#find)s the queue by `notification.payload` as name.
+In the base implementation, scans `this.models` trying to [find](https://github.com/do-/node-doix-db/wiki/DbModel#find)s the queue by `getQueueName (notification)` as name.
+
+## `getQueueName (notification)`
+Returns a supposed [Queue](https://github.com/do-/node-doix/wiki/Queue) name based on the `notification` value.
+
+In the base implementation, returns `notification.payload` if it's a non empty string, otherwise, throws an Error.
 
 ## `process (notification)`
-If `getQueue (notification)` returns a non-`null` value (thus, a [Queue](https://github.com/do-/node-doix/wiki/Queue) instance), calls its [check ()](https://github.com/do-/node-doix/wiki/Queue#check-) method.
-
-Otherwise, creates a new [Job](https://github.com/do-/node-doix/wiki/Job) instance, injects `notification`, sets event handlers and launches the execution.
+Invokes `getQueue (notification)`, then calls its result's [check ()](https://github.com/do-/node-doix/wiki/Queue#check-) method.
