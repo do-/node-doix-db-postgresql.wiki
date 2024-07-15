@@ -7,7 +7,7 @@ const ch = new DbQueuesRouterPg (app)
 ```
 
 # Properties
-Both properties below are set when the  channel is plugged into some [DbListenerPg](https://github.com/do-/node-doix-db-postgresql/wiki/DbListenerPg) by calling its [.add ()](https://github.com/do-/node-doix/wiki/Router#add-process-test) method.
+`listener` and `models` properties below are set while plugging this instance into some [DbListenerPg](https://github.com/do-/node-doix-db-postgresql/wiki/DbListenerPg) by calling its [.add ()](https://github.com/do-/node-doix/wiki/Router#add-process-test) method.
 
 | Name | Description
 | ---- | -- |
