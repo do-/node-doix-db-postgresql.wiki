@@ -1,13 +1,13 @@
-`DbChannelPg` is a [JobSource](https://github.com/do-/node-doix/wiki/JobSource) that creates and launches jobs based on [notification](https://node-postgres.com/apis/client#notification)s incoming from a [DbListenerPg](DbListenerPg).
+`DbServicePg` is a [JobSource](https://github.com/do-/node-doix/wiki/JobSource) that creates and launches jobs based on [notification](https://node-postgres.com/apis/client#notification)s incoming from a [DbListenerPg](DbListenerPg).
 
 If `getQueue (notification)` finds a [DbQueuePg](https://github.com/do-/node-doix-db-postgresql/wiki/DbQueuePg), its [check ()](https://github.com/do-/node-doix/wiki/Queue#check-) method is called.
 
 Otherwise, a [Job](https://github.com/do-/node-doix/wiki/Job) is produced, the raw `Notification` is injected as its `notification` field and [toComplete ()](https://github.com/do-/node-doix/wiki/Job#tocomplete-) is launched.
 
-When a `DbChannelPg` gets [.add ()](https://github.com/do-/node-doix/wiki/Router#add-process-test)ed to a [DbListenerPg](https://github.com/do-/node-doix-db-postgresql/wiki/DbListenerPg), the [check ()](https://github.com/do-/node-doix/wiki/Queue#check-) is called for every [DbQueuePg](https://github.com/do-/node-doix-db-postgresql/wiki/DbQueuePg) found in the database's model.
+When a `DbServicePg` gets [.add ()](https://github.com/do-/node-doix/wiki/Router#add-process-test)ed to a [DbListenerPg](https://github.com/do-/node-doix-db-postgresql/wiki/DbListenerPg), the [check ()](https://github.com/do-/node-doix/wiki/Queue#check-) is called for every [DbQueuePg](https://github.com/do-/node-doix-db-postgresql/wiki/DbQueuePg) found in the database's model.
 
 ```js
-const mailChannel = new DbChannelPg (app, {
+const mailChannel = new DbServicePg(app, {
 
         name: 'mail',
 
