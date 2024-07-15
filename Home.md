@@ -5,7 +5,7 @@
   * [DbCallTrackerPg](DbCallTrackerPg) — log records generator
 * [DbPoolPg](DbPoolPg) — connections pool
 * [DbListenerPg](DbListenerPg) — notifications listener
-  * [DbChannelPg](DbChannelPg) — notifications channel
+  * [DbServicePg](DbServicePg) — notifications channel
   * [DbQueuesRouterPg](DbQueuesRouterPg)
   * [DbListenerLifeCycleTrackerPg](DbListenerLifeCycleTrackerPg) — listener's life cycle tacker
 * [DbLangPg](DbLangPg) — SQL generator 
