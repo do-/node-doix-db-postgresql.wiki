@@ -1,0 +1,1 @@
+`DbQueuesRouterPg` is a companion object to [DbListenerPg](https://github.com/do-/node-doix-db-postgresql/wiki/DbListenerPg) routing incoming [notification](https://node-postgres.com/apis/client#notification)s to [DbQueuePg](https://github.com/do-/node-doix-db-postgresql/wiki/DbQueuePg) instances.
