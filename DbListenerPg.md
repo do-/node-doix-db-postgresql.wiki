@@ -6,12 +6,12 @@
 const {DbListenerPg} = require ('doix-db-postgresql')
 
 const dbl = new DbListenerPg ({
+    channel: 'hotline',
     db: {host: '127.0.0.1', port: 5432},
     logger
 })
 
 dbl.add (new DbChannelPg (app1, {
-  name: 'hotline',
   on: {
     start: function () {
 //    this.rq = {type: 'mail', action: 'send', id: this.notification.payload)
@@ -30,6 +30,7 @@ The only parameter here is the bag of options.
 ## Options
 | Name | Description
 | ----------| - 
+| `channel` | The channel name to [LISTEN](https://www.postgresql.org/docs/current/sql-listen.html) on
 | `db` | options forwarded to the [native](https://node-postgres.com/apis/pool#new-pool) constructor
 
 ## Events
