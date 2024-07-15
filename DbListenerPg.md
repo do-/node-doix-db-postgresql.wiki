@@ -1,4 +1,4 @@
-`DbListenerPg` is a `doix` [Router](https://github.com/do-/node-doix/wiki/Router) that [LISTEN](https://www.postgresql.org/docs/current/sql-listen.html)s to a PostrgreSQL notification channel and forwards the incoming strings to registered processors: normally, [DbChannelPg](https://github.com/do-/node-doix-db-postgresql/wiki/DbChannelPg) instances.
+`DbListenerPg` is a `doix` [Router](https://github.com/do-/node-doix/wiki/Router) that [LISTEN](https://www.postgresql.org/docs/current/sql-listen.html)s to a PostrgreSQL notification channel and forwards the incoming strings to registered processors: normally, [DbServicePg](https://github.com/do-/node-doix-db-postgresql/wiki/DbServicePg) instances.
 
 # Constructor
 
@@ -11,7 +11,7 @@ const dbl = new DbListenerPg ({
     logger
 })
 
-dbl.add (new DbChannelPg (app1, {
+dbl.add (new DbServicePg (app1, {
   on: {
     start: function () {
 //    this.rq = {type: 'mail', action: 'send', id: this.notification.payload)
