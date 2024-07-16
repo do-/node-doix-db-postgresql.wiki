@@ -22,6 +22,4 @@ The signature here is just like the [parent class](https://github.com/do-/node-d
 Tries to parse `notification.payload` as JSON and returns `true` if the result is an Object, `false` for any other non empty string `notification.payload`. Throws Error if the `notification` is not processable at all.
 
 ## `process (notification)`
-If `getQueue (notification)` returns a non-`null` value (thus, a [Queue](https://github.com/do-/node-doix/wiki/Queue) instance), calls its [check ()](https://github.com/do-/node-doix/wiki/Queue#check-) method.
-
-Creates a new [Job](https://github.com/do-/node-doix/wiki/Job) instance, injects `notification`, sets event handlers and launches the execution.
+Creates a new [Job](https://github.com/do-/node-doix/wiki/Job) instance with `.rq` parsed from `notification.payload` during the prior `test (notification)`.
