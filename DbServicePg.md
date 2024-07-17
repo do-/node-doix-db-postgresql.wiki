@@ -24,4 +24,4 @@ The signature here is just like the [parent class](https://github.com/do-/node-d
 | `test` | [DbNotificationPg](https://github.com/do-/node-doix-db-postgresql/wiki/DbNotificationPg) => Boolean | n => n.isJSON | Message selector, see [Router](https://github.com/do-/node-doix/wiki/Router) for details
 
 ## `process (notification)`
-Creates a new [Job](https://github.com/do-/node-doix/wiki/Job) instance with `.rq` parsed from `notification.payload` during the prior `test (notification)`.
+Creates a new [Job](https://github.com/do-/node-doix/wiki/Job) instance with `.rq` parsed from `notification.payload` as JSON object.
