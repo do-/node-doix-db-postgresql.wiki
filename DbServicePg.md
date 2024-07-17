@@ -16,10 +16,12 @@ const mailChannel = new DbServicePg(app, {
 })
 ```
 # Constructor
-The signature here is just like the [parent class](https://github.com/do-/node-doix/wiki/JobSource). Only the `name` option is added.
+The signature here is just like the [parent class](https://github.com/do-/node-doix/wiki/JobSource). Only the `test` option is added.
 
-## `test (notification)`
-Tries to parse `notification.payload` as JSON and returns `true` if the result is an Object, `false` for any other non empty string `notification.payload`. Throws Error if the `notification` is not processable at all.
+# Properties
+| Name | Type | Default | Description
+| ---- | -- | -- | -- |
+| `test` | [DbNotificationPg](https://github.com/do-/node-doix-db-postgresql/wiki/DbNotificationPg) => Boolean | n => n.isJSON | Message selector, see [Router](https://github.com/do-/node-doix/wiki/Router) for details
 
 ## `process (notification)`
 Creates a new [Job](https://github.com/do-/node-doix/wiki/Job) instance with `.rq` parsed from `notification.payload` during the prior `test (notification)`.
