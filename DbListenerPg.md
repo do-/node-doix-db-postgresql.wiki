@@ -50,7 +50,7 @@ The only parameter here is the bag of options.
 
 # Methods
 ## `listen ()`
-Starts listening to incoming [notifications](https://node-postgres.com/apis/client#notification). For each of them, creates a [DbNotificationPg](https://github.com/do-/node-doix-db-postgresql/wiki/DbNotificationPg) instance and feeds it to the first matching processor, following the basic [Router](https://github.com/do-/node-doix/wiki/Router) logic.
+Starts [listening](https://www.postgresql.org/docs/current/sql-listen.html) to incoming [notifications](https://node-postgres.com/apis/client#notification). For each of them, creates a [DbNotificationPg](https://github.com/do-/node-doix-db-postgresql/wiki/DbNotificationPg) instance and feeds it to the first matching processor, following the basic [Router](https://github.com/do-/node-doix/wiki/Router) logic.
 
 ## `close ()`
 This asynchronous method makes the router stop listening to incoming requests.
