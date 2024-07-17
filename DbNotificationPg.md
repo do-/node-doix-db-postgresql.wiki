@@ -6,6 +6,7 @@
 | `processId` | PostgreSQL process ID | copied from the raw object
 | `channel` | Channel name | copied from the raw object
 | `payload` | The payload received | copied from the raw object
-| `json` | `payload` parsed as JSON object, if possible, otherwise, `undefined` | calculated property
+| `isJSON` | is `payload` parseable as JSON Object | calculated property
+| `json` | if `isJSON`, the parsed `payload`, otherwise, `undefined` | calculated property
 
 
