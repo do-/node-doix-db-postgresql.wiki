@@ -37,6 +37,11 @@ The only parameter here is the bag of options.
 | `channel` | The channel name to [LISTEN](https://www.postgresql.org/docs/current/sql-listen.html) on
 | `db` | options forwarded to the [native](https://node-postgres.com/apis/pool#new-pool) constructor
 
+## Properties
+| Name | Description
+| ----------| - 
+| `pool` | The [DbPoolPg](https://github.com/do-/node-doix-db-postgresql/wiki/DbPoolPg) instance created according to `db` settings
+
 ## Events
 | Name | Description
 | ----------| - 
