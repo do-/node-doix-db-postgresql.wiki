@@ -46,6 +46,7 @@ The only parameter here is the bag of options.
 | Name | Description
 | ----------| - 
 | `start` | emitted at the end of the `listen ()` method
+| `notification` | emitted for each notification, with a [DbNotificationPg](https://github.com/do-/node-doix-db-postgresql/wiki/DbNotificationPg) instance as payload
 | `finish` | emitted at the end of the `close ()` method
 
 # Methods
