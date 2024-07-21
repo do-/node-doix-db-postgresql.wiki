@@ -3,7 +3,16 @@
 # Constructor
 
 ```js
-const ch = new DbQueuesRouterPg (app)
+const ch = new DbQueuesRouterPg (app, {
+// test: (dbNotificationPg) => true,
+// on: {
+//  'job-end': job => doSomething (job.result)
+//  'job-error': [
+//    job => reportOnce (job.error),
+//    job => reportTwice (job.error),
+//  ],
+//},
+})
 ```
 
 # Properties
