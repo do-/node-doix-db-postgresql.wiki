@@ -14,6 +14,17 @@ const ch = new DbQueuesRouterPg (app, {
 //},
 })
 ```
+## Parameters
+| Name      | Description
+| --------- | -- |
+| `app`     | an [Application](Application) instance.
+| `options` | a bag of options (see below)
+
+### Options
+| Name | Type | Default | Description
+| ---- | -- | -- | -- |
+| `test`|[DbNotificationPg](https://github.com/do-/node-doix-db-postgresql/wiki/DbNotificationPg) => Boolean|()=>true|the `test` selector see [Router](https://github.com/do-/node-doix/wiki/Router) for details
+| `on` | Object | `{}` | a bag of [JobSource events](https://github.com/do-/node-doix/wiki/JobSource#events) handlers
 
 # Properties
 `listener` and `models` properties below are set while plugging this instance into some [DbListenerPg](https://github.com/do-/node-doix-db-postgresql/wiki/DbListenerPg) by calling its [.add ()](https://github.com/do-/node-doix/wiki/Router#add-process-test) method.
