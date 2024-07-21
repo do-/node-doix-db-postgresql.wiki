@@ -48,3 +48,8 @@ In the base implementation, returns `notification.payload` if it's a non empty s
 
 ## `process (notification)`
 Invokes `getQueue (notification)`, then calls its result's [check ()](https://github.com/do-/node-doix/wiki/Queue#check-) method.
+
+## `registerQueue (queue)`
+This method is called for each [DbQueuePg](https://github.com/do-/node-doix-db-postgresql/wiki/DbQueuePg) found in the model when the `listener` property is set (normally, by calling [.add ()](https://github.com/do-/node-doix/wiki/Router#add-process-test)).
+
+In the base implementation, it copies handlers from `this.on` to the target queue and then calls its '.check ()'.
