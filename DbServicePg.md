@@ -1,4 +1,4 @@
-`DbServicePg` is a [JobSource](https://github.com/do-/node-doix/wiki/JobSource) that creates and launches jobs based on [notification](https://node-postgres.com/apis/client#notification)s incoming from a [DbListenerPg](DbListenerPg). For each [Job](https://github.com/do-/node-doix/wiki/Job) produced, and [toComplete ()](https://github.com/do-/node-doix/wiki/Job#tocomplete-) is immediately launched.
+`DbServicePg` is a [JobSource](https://github.com/do-/node-doix/wiki/JobSource) that creates and launches jobs based on incoming [notification](https://node-postgres.com/apis/client#notification)s provided by a [DbListenerPg](DbListenerPg). For each [Job](https://github.com/do-/node-doix/wiki/Job) produced, and [toComplete ()](https://github.com/do-/node-doix/wiki/Job#tocomplete-) is immediately launched.
 
 So it's like a [WebService](https://github.com/do-/node-doix-http/wiki/WebService), but bound to PostgreSQL protocol instead of HTTP.
 
