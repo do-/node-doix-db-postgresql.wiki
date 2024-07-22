@@ -5,10 +5,12 @@
   * [DbCallTrackerPg](DbCallTrackerPg) — log records generator
 * [DbPoolPg](DbPoolPg) — connections pool
 * [DbListenerPg](DbListenerPg) — notifications listener
-  * [DbNotificationPg](DbNotificationPg) — single notification
-  * [DbServicePg](DbServicePg) — notifications channel
-  * [DbQueuesRouterPg](DbQueuesRouterPg)
-  * [DbListenerLifeCycleTrackerPg](DbListenerLifeCycleTrackerPg) — listener's life cycle tacker
+  * notification handlers:
+    * [DbServicePg](DbServicePg) — translates [notification](https://github.com/do-/node-doix-db-postgresql/wiki/DbNotificationPg)s into [Job](https://github.com/do-/node-doix/wiki/Job)s
+    * [DbQueuesRouterPg](DbQueuesRouterPg) — invokes [queue](https://github.com/do-/node-doix-db-postgresql/wiki/DbQueuePg) checking processes
+  * helper classes:
+    * [DbNotificationPg](DbNotificationPg) — single notification
+    * [DbListenerLifeCycleTrackerPg](DbListenerLifeCycleTrackerPg) — listener's life cycle tacker
 * [DbLangPg](DbLangPg) — SQL generator 
 * [DbTableXformerPg](DbTableXformerPg) — a helper class for reading DB metainformation
 * [DbViewQueuePg](DbViewQueuePg) — [DbView](https://github.com/do-/node-doix-db/wiki/DbView) + queueing parameters
