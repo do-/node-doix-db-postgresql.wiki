@@ -5,8 +5,6 @@
   * [DbCallTrackerPg](DbCallTrackerPg) — log records generator
 * [DbPoolPg](DbPoolPg) — connections pool
 * [DbLangPg](DbLangPg) — SQL generator 
-* [DbViewQueuePg](DbViewQueuePg) — [DbView](https://github.com/do-/node-doix-db/wiki/DbView) + queueing parameters
-  * [DbQueuePg](DbQueuePg) — the queue as a [JobSource](https://github.com/do-/node-doix/wiki/JobSource)
 * [DbListenerPg](DbListenerPg) — notifications listener
   * notification handlers:
     * [DbServicePg](DbServicePg) — translates [notification](https://github.com/do-/node-doix-db-postgresql/wiki/DbNotificationPg)s into [Job](https://github.com/do-/node-doix/wiki/Job)s
