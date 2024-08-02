@@ -1,4 +1,4 @@
-`DbQueuesRouterPg` is a companion object to [DbListenerPg](https://github.com/do-/node-doix-db-postgresql/wiki/DbListenerPg) routing incoming [notification](https://node-postgres.com/apis/client#notification)s to [DbQueuePg](https://github.com/do-/node-doix-db-postgresql/wiki/DbQueuePg) instances.
+`DbQueuesRouterPg` is a companion object to [DbListenerPg](https://github.com/do-/node-doix-db-postgresql/wiki/DbListenerPg) routing incoming [notification](https://node-postgres.com/apis/client#notification)s to [DbQueue](https://github.com/do-/node-doix-db/wiki/DbQueue) instances.
 
 # Constructor
 
@@ -37,7 +37,7 @@ const ch = new DbQueuesRouterPg (app, {
 
 # Methods
 ## `getQueue (notification)`
-Returns a [Queue](https://github.com/do-/node-doix/wiki/Queue) instance based on the `notification` value or throws an Error if none is found.
+Returns a [DbQueue](https://github.com/do-/node-doix-db/wiki/DbQueue) instance based on the `notification` value or throws an Error if none is found.
 
 In the base implementation, scans `this.models` trying to [find](https://github.com/do-/node-doix-db/wiki/DbModel#find)s the queue by `getQueueName (notification)` as name.
 
@@ -50,6 +50,6 @@ In the base implementation, returns `notification.payload` if it's a non empty s
 Invokes `getQueue (notification)`, then calls its result's [check ()](https://github.com/do-/node-doix/wiki/Queue#check-) method.
 
 ## `registerQueue (queue)`
-This method is called for each [DbQueuePg](https://github.com/do-/node-doix-db-postgresql/wiki/DbQueuePg) found in the model when the `listener` property is set (normally, by calling [.add ()](https://github.com/do-/node-doix/wiki/Router#add-process-test)).
+This method is called for each [DbQueue](https://github.com/do-/node-doix-db/wiki/DbQueue) found in the model when the `listener` property is set (normally, by calling [.add ()](https://github.com/do-/node-doix/wiki/Router#add-process-test)).
 
 In the base implementation, it copies handlers from `this.on` to the target queue and then calls its `.check ()`.
