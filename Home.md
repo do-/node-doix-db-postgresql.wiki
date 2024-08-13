@@ -2,7 +2,6 @@
 
 # Reference
 * [DbClientPg](DbClientPg) — main API
-  * [DbCallTrackerPg](DbCallTrackerPg) — log records generator
 * [DbPoolPg](DbPoolPg) — connections pool
 * [DbLangPg](DbLangPg) — SQL generator 
 * [DbListenerPg](DbListenerPg) — notifications listener
@@ -11,5 +10,4 @@
     * [DbQueuesRouterPg](DbQueuesRouterPg) — invokes [queue](https://github.com/do-/node-doix-db-postgresql/wiki/DbQueuePg) checking processes
   * helper classes:
     * [DbNotificationPg](DbNotificationPg) — single notification
-    * [DbListenerLifeCycleTrackerPg](DbListenerLifeCycleTrackerPg) — listener's life cycle tacker
 * [DbTableXformerPg](DbTableXformerPg) — a helper class for reading DB metainformation
