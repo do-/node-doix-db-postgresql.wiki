@@ -1,12 +1,14 @@
 `doix-db-postgresql` is a plug in for the [doix](https://github.com/do-/node-doix) framework implementing an interface to the [PostgreSQL](https://www.postgresql.org/) DBMS.
 
 # Reference
-* [DbClientPg](DbClientPg) — main API
-* [DbPoolPg](DbPoolPg) — connections pool
-* [DbLangPg](DbLangPg) — SQL generator 
-* [DbListenerPg](DbListenerPg) — notifications listener
-  * [DbServicePg](DbServicePg) — translates [notification](https://github.com/do-/node-doix-db-postgresql/wiki/DbNotificationPg)s into [Job](https://github.com/do-/node-doix/wiki/Job)s
-  * [DbQueuesRouterPg](DbQueuesRouterPg) — invokes [queue](https://github.com/do-/node-doix-db-postgresql/wiki/DbQueuePg) checking processes
-* Helper classes:
+* General purpose:
+  * [DbClientPg](DbClientPg) — main API
+  * [DbPoolPg](DbPoolPg) — connections pool
+  * [DbLangPg](DbLangPg) — SQL generator 
+* Notifications relatad:
+  * [DbListenerPg](DbListenerPg) — notifications listener
+    * [DbServicePg](DbServicePg) — translates [notification](https://github.com/do-/node-doix-db-postgresql/wiki/DbNotificationPg)s into [Job](https://github.com/do-/node-doix/wiki/Job)s
+    * [DbQueuesRouterPg](DbQueuesRouterPg) — invokes [queue](https://github.com/do-/node-doix-db-postgresql/wiki/DbQueuePg) checking processes
     * [DbNotificationPg](DbNotificationPg) — single notification
+* Helper:
     * [DbTableXformerPg](DbTableXformerPg) — a helper class for reading DB metainformation
