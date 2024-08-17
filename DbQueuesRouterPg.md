@@ -4,6 +4,7 @@
 
 ```js
 const ch = new DbQueuesRouterPg (app, {
+   name: 'QR',
 // test: (dbNotificationPg) => true,
 // on: {
 //  'job-end': job => doSomething (job.result)
@@ -23,6 +24,7 @@ const ch = new DbQueuesRouterPg (app, {
 ### Options
 | Name | Type | Default | Description
 | ---- | -- | -- | -- |
+| `name` | String | | the name, for logging
 | `test`|[DbNotificationPg](https://github.com/do-/node-doix-db-postgresql/wiki/DbNotificationPg) => Boolean|()=>true|the `test` selector see [Router](https://github.com/do-/node-doix/wiki/Router) for details
 | `on` | Object | `{}` | a bag of [JobSource events](https://github.com/do-/node-doix/wiki/JobSource#events) handlers
 
