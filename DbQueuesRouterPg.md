@@ -25,7 +25,7 @@ const ch = new DbQueuesRouterPg (app, {
 | Name | Type | Default | Description
 | ---- | -- | -- | -- |
 | `name` | String | | the name, for logging
-| `test`|[DbNotificationPg](https://github.com/do-/node-doix-db-postgresql/wiki/DbNotificationPg) => Boolean|()=>true|the `test` selector see [Router](https://github.com/do-/node-doix/wiki/Router) for details
+| `test`|[DbNotificationPg](https://github.com/do-/node-doix-db-postgresql/wiki/DbNotificationPg) => Boolean|()=>true|the `test` selector see [Router](https://github.com/do-/node-protocol-agnostic-router/wiki/Router) for details
 | `on` | Object | `{}` | a bag of [JobSource events](https://github.com/do-/node-doix/wiki/JobSource#events) handlers
 
 # Properties
@@ -48,7 +48,7 @@ Returns a supposed [DbViewQueuePg](https://github.com/do-/node-doix-db-postgresq
 
 In the base implementation, returns `notification.payload` if it's a non empty string, otherwise, throws an Error.
 
-## `process (notification)`
+## `[Router.PROCESS_MESSAGE] (notification)`
 Invokes `getQueue (notification)`, then calls its result's [check ()](https://github.com/do-/node-doix/wiki/Queue#check-) method.
 
 ## `registerQueue (queue)`
