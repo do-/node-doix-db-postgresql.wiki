@@ -48,10 +48,10 @@ Returns a supposed [DbViewQueuePg](https://github.com/do-/node-doix-db-postgresq
 
 In the base implementation, returns `notification.payload` if it's a non empty string, otherwise, throws an Error.
 
-## `[Router.PROCESS_MESSAGE] (notification)`
-Invokes `getQueue (notification)`, then calls its result's [check ()](https://github.com/do-/node-doix/wiki/Queue#check-) method.
-
 ## `registerQueue (queue)`
 This method is called for each [DbQueue](https://github.com/do-/node-doix-db/wiki/DbQueue) found in the model when the `listener` property is set (normally, by calling [.add ()](https://github.com/do-/node-doix/wiki/Router#add-process-test)).
 
 In the base implementation, it copies handlers from `this.on` to the target queue and then calls its `.check ()`.
+
+## `[Router.PROCESS_MESSAGE] (notification)`
+Invokes `getQueue (notification)`, then calls its result's [check ()](https://github.com/do-/node-doix/wiki/Queue#check-) method.
