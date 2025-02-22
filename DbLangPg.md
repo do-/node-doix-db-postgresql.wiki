@@ -118,3 +118,6 @@ For a given [DbViewQueuePg](https://github.com/do-/node-doix-db-postgresql/wiki/
 
 ## `getDbObjectClass ()`
 Overrides the superclass method for detecting [DbViewQueuePg](https://github.com/do-/node-doix-db-postgresql/wiki/DbViewQueuePg) as [DbView](https://github.com/do-/node-doix-db/wiki/DbView) with the `queue` property.
+
+## `isCopyStatement ()`
+For a given `sql` string, returns a Boolean indicating whether it starts with `COPY` / `Copy` / `copy` (optionally preceded by some space) or not.
