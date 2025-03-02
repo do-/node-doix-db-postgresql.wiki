@@ -9,9 +9,7 @@ Calls a [PostgreSQL function](https://www.postgresql.org/docs/current/functions.
 
 ## Data fetching
 ### `getStream (q, p, options)`
-This [inherited](https://github.com/do-/node-doix-db/wiki/DbClient#getstream-q-p-options) method has special support for the PostgreSQL [`COPY`](https://www.postgresql.org/docs/current/sql-copy.html) statement. Unlike for `SELECT`, `getStream ('COPY ... TO STDOUT')` returns a stream of unparsed [`Buffer`](https://nodejs.org/docs/latest/api/buffer.html)s representing incoming records, as returned by the database server. `rowMode` is ignored in this case.
-
-While providing raw binary data, this stream still operates in [object mode](https://nodejs.org/docs/latest/api/stream.html#object-mode). To improve throughput, you can pipe it to a custom [transform](https://nodejs.org/docs/latest/api/stream.html#implementing-a-transform-stream) with `readableObjectMode: false`. In simplest form, such a transform just [push](https://nodejs.org/docs/latest/api/stream.html#readablepushchunk-encoding)es out the incoming `chunk`, but it's also a good place to add some extra data tweaking.
+This [inherited](https://github.com/do-/node-doix-db/wiki/DbClient#getstream-q-p-options) method has special support for the PostgreSQL [`COPY`](https://www.postgresql.org/docs/current/sql-copy.html) statement. Unlike for `SELECT`, `getStream ('COPY ... TO STDOUT')` returns a [`pg-copy-streams`' `to`](https://www.npmjs.com/package/pg-copy-streams#pipe-from-a-table-to-stdout-copyout---copy-to) binary mode stream.
 
 ### `peek (queue)`
 For a given [DbViewQueuePg](https://github.com/do-/node-doix-db-postgresql/wiki/DbViewQueuePg), this asynchronous method returns the first record in `queue.order`, or `null` if the underlying SQL view is empty. This is a superposition of [getObject](https://github.com/do-/node-doix-db/wiki/DbClient#getobject-q-p-options) and [genPeekSql](https://github.com/do-/node-doix-db-postgresql/wiki/DbLangPg#genpeeksql-).
