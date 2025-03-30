@@ -90,6 +90,9 @@ For a given table definition fetched from the actual database, returns the `ALTE
 ## `genCreateForeignKeys ()`
 This part of `genDDL ()` generates `ALTER TABLE ... ADD FOREIGN KEY ... NOT VALID` for each [DbReference](https://github.com/do-/node-doix-db/wiki/DbReference) pointing to a [DbTable](https://github.com/do-/node-doix-db/wiki/DbTable).
 
+## `genDropTableColumns ()`
+This part of `genDDL ()` generates `ALTER TABLE ... DROP COLUMN ... CASCADE` for each column found in `asIs` and having `null` definition in the model.
+
 ## `genDropTableTriggers (dbTable)`
 For a given table definition fetched from the actual database, returns the `DROP FUNCTION IF EXISTS ... CASCADE` for all its trigger procedures. It's presumed that `dbTable._trg_proc_names` must be a non-empty array of trigger procedure names.
 
