@@ -2,7 +2,9 @@
 
 # tl;dr
 
-Add a [DbPoolPg instance](https://github.com/do-/node-doix-db-postgresql/wiki/DbPoolPg#constructor) to your [Application](https://github.com/do-/node-doix/wiki/Application)'s `pools`. That's it. Now, for a pool named `'db'`, `this.db` will appear to be a corresponding [DbClient](https://github.com/do-/node-doix-db/wiki/DbClient):
+Add a [DbPoolPg instance](https://github.com/do-/node-doix-db-postgresql/wiki/DbPoolPg#constructor) to your [Application](https://github.com/do-/node-doix/wiki/Application)'s `pools`. 
+
+That's it. Now, for a pool named `'db'` (like one in our example), `this.db` will appear to be a corresponding [DbClient](https://github.com/do-/node-doix-db/wiki/DbClient):
 
 ```js
 const one = await this.db.getscalar (`SELECT 1`)
