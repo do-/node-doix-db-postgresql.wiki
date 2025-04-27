@@ -1,4 +1,8 @@
-`doix-db-postgresql` is a plug in for the [doix](https://github.com/do-/node-doix) framework implementing an interface to the [PostgreSQL](https://www.postgresql.org/) DBMS.
+`doix-db-postgresql` is a [doix-db](https://github.com/do-/node-doix-db/wiki) plugin for the [PostgreSQL](https://www.postgresql.org/) DBMS.
+
+# tl;dr
+
+[Add a DbPoolPg instance to your Application `pools`](https://github.com/do-/node-doix-db-postgresql/wiki/DbPoolPg#constructor).
 
 # Reference
 * General purpose:
