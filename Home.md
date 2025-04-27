@@ -2,7 +2,7 @@
 
 # tl;dr
 
-[Add a DbPoolPg instance to your Application `pools`](https://github.com/do-/node-doix-db-postgresql/wiki/DbPoolPg#constructor).
+Add a [DbPoolPg instance](https://github.com/do-/node-doix-db-postgresql/wiki/DbPoolPg#constructor) to your Application [`pools`](https://github.com/do-/node-doix/wiki/Application#:~:text=dependency%0A%20%20%20%20%20%20%7D%2C-,pools,-%3A%20%7B%0A%20%20%20%20%20%20%20%20db). That's it.
 
 # Reference
 * General purpose:
